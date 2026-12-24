@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recommender-search.schema.json",
+  "title": "recommender-search：⑩ 搜索框",
+  "description": "字段和口径见 contracts/api.md 5.12",
+  "if": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "const": "not_ready"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "$ref": "common.schema.json#/$defs/not_ready"
+  },
+  "else": {
+    "allOf": [
+      {
+        "$ref": "common.schema.json#/$defs/ok"
+      },
+      {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "query",
+              "total",
+              "games"
+            ],
+            "properties": {
+              "query": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "total": {
+                "$ref": "common.schema.json#/$defs/count"
+              },
+              "games": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "appid",
+                    "name",
+                    "primary_tag",
+                    "review_count"
+                  ],
+                  "properties": {
+                    "appid": {
+                      "$ref": "common.schema.json#/$defs/id"
+                    },
+                    "name": {
+                      "$ref": "common.schema.json#/$defs/text"
+                    },
+                    "primary_tag": {
+                      "anyOf": [
+                        {
+                          "$ref": "common.schema.json#/$defs/tag"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "review_count": {
+                      "$ref": "common.schema.json#/$defs/count"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 20
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  }
+}

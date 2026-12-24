@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "overview.schema.json",
+  "title": "overview：页头指标卡",
+  "description": "字段和口径见 contracts/api.md 5.1",
+  "if": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "const": "not_ready"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "$ref": "common.schema.json#/$defs/not_ready"
+  },
+  "else": {
+    "allOf": [
+      {
+        "$ref": "common.schema.json#/$defs/ok"
+      },
+      {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "kpis"
+            ],
+            "properties": {
+              "kpis": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "key",
+                      "label",
+                      "value",
+                      "format",
+                      "unit",
+                      "detail"
+                    ],
+                    "properties": {
+                      "key": {
+                        "const": "games"
+                      },
+                      "label": {
+                        "const": "游戏总数"
+                      },
+                      "value": {
+                        "$ref": "common.schema.json#/$defs/count"
+                      },
+                      "format": {
+                        "const": "integer"
+                      },
+                      "unit": {
+                        "const": "款"
+                      },
+                      "detail": {
+                        "$ref": "common.schema.json#/$defs/note"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "key",
+                      "label",
+                      "value",
+                      "format",
+                      "unit",
+                      "detail"
+                    ],
+                    "properties": {
+                      "key": {
+                        "const": "free_share"
+                      },
+                      "label": {
+                        "const": "免费游戏占比"
+                      },
+                      "value": {
+                        "$ref": "common.schema.json#/$defs/ratio"
+                      },
+                      "format": {
+                        "const": "ratio"
+                      },
+                      "unit": {
+                        "const": null
+                      },
+                      "detail": {
+                        "$ref": "common.schema.json#/$defs/note"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "key",
+                      "label",
+                      "value",
+                      "format",
+                      "unit",
+                      "detail"
+                    ],
+                    "properties": {
+                      "key": {
+                        "const": "paid_on_sale_share"
+                      },
+                      "label": {
+                        "const": "付费游戏打折比例"
+                      },
+                      "value": {
+                        "$ref": "common.schema.json#/$defs/ratio"
+                      },
+                      "format": {
+                        "const": "ratio"
+                      },
+                      "unit": {
+                        "const": null
+                      },
+                      "detail": {
+                        "$ref": "common.schema.json#/$defs/note"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "key",
+                      "label",
+                      "value",
+                      "format",
+                      "unit",
+                      "detail"
+                    ],
+                    "properties": {
+                      "key": {
+                        "const": "paid_median_price"
+                      },
+                      "label": {
+                        "const": "付费游戏原价中位数"
+                      },
+                      "value": {
+                        "$ref": "common.schema.json#/$defs/amount"
+                      },
+                      "format": {
+                        "const": "cny"
+                      },
+                      "unit": {
+                        "const": "元"
+                      },
+                      "detail": {
+                        "$ref": "common.schema.json#/$defs/note"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "key",
+                      "label",
+                      "value",
+                      "format",
+                      "unit",
+                      "detail"
+                    ],
+                    "properties": {
+                      "key": {
+                        "const": "top1_review_share"
+                      },
+                      "label": {
+                        "const": "前 1% 游戏评测占比"
+                      },
+                      "value": {
+                        "$ref": "common.schema.json#/$defs/ratio"
+                      },
+                      "format": {
+                        "const": "ratio"
+                      },
+                      "unit": {
+                        "const": null
+                      },
+                      "detail": {
+                        "$ref": "common.schema.json#/$defs/note"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ],
+                "items": false,
+                "minItems": 5
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  }
+}

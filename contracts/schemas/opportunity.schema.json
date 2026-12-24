@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "opportunity.schema.json",
+  "title": "opportunity：③ 赛道机会",
+  "description": "字段和口径见 contracts/api.md 5.4",
+  "if": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "const": "not_ready"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "$ref": "common.schema.json#/$defs/not_ready"
+  },
+  "else": {
+    "allOf": [
+      {
+        "$ref": "common.schema.json#/$defs/ok"
+      },
+      {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "main",
+              "side",
+              "conclusion"
+            ],
+            "properties": {
+              "main": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "tags",
+                  "split",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "tag",
+                        "games",
+                        "median_reviews",
+                        "median_positive_rate"
+                      ],
+                      "properties": {
+                        "tag": {
+                          "$ref": "common.schema.json#/$defs/tag"
+                        },
+                        "games": {
+                          "$ref": "common.schema.json#/$defs/count"
+                        },
+                        "median_reviews": {
+                          "$ref": "common.schema.json#/$defs/amount"
+                        },
+                        "median_positive_rate": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "split": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/amount"
+                          },
+                          "median_reviews": {
+                            "$ref": "common.schema.json#/$defs/amount"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "side": {
+                "type": "null"
+              },
+              "conclusion": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  }
+}

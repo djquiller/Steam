@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "concentration.schema.json",
+  "title": "concentration：② 市场集中度",
+  "description": "字段和口径见 contracts/api.md 5.3",
+  "if": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "const": "not_ready"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "$ref": "common.schema.json#/$defs/not_ready"
+  },
+  "else": {
+    "allOf": [
+      {
+        "$ref": "common.schema.json#/$defs/ok"
+      },
+      {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "main",
+              "side",
+              "conclusion"
+            ],
+            "properties": {
+              "main": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "total_reviews",
+                  "points",
+                  "marks",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "total_reviews": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "points": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "top",
+                        "share"
+                      ],
+                      "properties": {
+                        "top": {
+                          "$ref": "common.schema.json#/$defs/ratio"
+                        },
+                        "share": {
+                          "$ref": "common.schema.json#/$defs/ratio"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "minItems": 1001,
+                    "maxItems": 1001
+                  },
+                  "marks": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "top",
+                          "games",
+                          "share"
+                        ],
+                        "properties": {
+                          "top": {
+                            "const": 0.01
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "share": {
+                            "$ref": "common.schema.json#/$defs/ratio"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "top",
+                          "games",
+                          "share"
+                        ],
+                        "properties": {
+                          "top": {
+                            "const": 0.1
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "share": {
+                            "$ref": "common.schema.json#/$defs/ratio"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "side": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "publishers",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "publishers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "reviews",
+                        "games"
+                      ],
+                      "properties": {
+                        "name": {
+                          "$ref": "common.schema.json#/$defs/text"
+                        },
+                        "reviews": {
+                          "$ref": "common.schema.json#/$defs/count"
+                        },
+                        "games": {
+                          "$ref": "common.schema.json#/$defs/count"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "maxItems": 15
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "conclusion": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  }
+}

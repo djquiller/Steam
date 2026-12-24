@@ -1,0 +1,541 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "discounts.schema.json",
+  "title": "discounts：⑥ 折扣节奏",
+  "description": "字段和口径见 contracts/api.md 5.7",
+  "if": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "const": "not_ready"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "$ref": "common.schema.json#/$defs/not_ready"
+  },
+  "else": {
+    "allOf": [
+      {
+        "$ref": "common.schema.json#/$defs/ok"
+      },
+      {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "main",
+              "side",
+              "conclusion"
+            ],
+            "properties": {
+              "main": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "bins",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "bins": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "0"
+                          },
+                          "label": {
+                            "const": "0 年"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "1"
+                          },
+                          "label": {
+                            "const": "1 年"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "2"
+                          },
+                          "label": {
+                            "const": "2 年"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "3-4"
+                          },
+                          "label": {
+                            "const": "3–4 年"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "5-7"
+                          },
+                          "label": {
+                            "const": "5–7 年"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "8-10"
+                          },
+                          "label": {
+                            "const": "8–10 年"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "11+"
+                          },
+                          "label": {
+                            "const": "11 年及以上"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 7
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "side": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "bins",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "bins": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "paid",
+                          "on_sale",
+                          "share"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "0"
+                          },
+                          "label": {
+                            "const": "0 年"
+                          },
+                          "paid": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "on_sale": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "share": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "paid",
+                          "on_sale",
+                          "share"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "1"
+                          },
+                          "label": {
+                            "const": "1 年"
+                          },
+                          "paid": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "on_sale": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "share": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "paid",
+                          "on_sale",
+                          "share"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "2"
+                          },
+                          "label": {
+                            "const": "2 年"
+                          },
+                          "paid": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "on_sale": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "share": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "paid",
+                          "on_sale",
+                          "share"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "3-4"
+                          },
+                          "label": {
+                            "const": "3–4 年"
+                          },
+                          "paid": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "on_sale": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "share": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "paid",
+                          "on_sale",
+                          "share"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "5-7"
+                          },
+                          "label": {
+                            "const": "5–7 年"
+                          },
+                          "paid": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "on_sale": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "share": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "paid",
+                          "on_sale",
+                          "share"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "8-10"
+                          },
+                          "label": {
+                            "const": "8–10 年"
+                          },
+                          "paid": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "on_sale": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "share": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "paid",
+                          "on_sale",
+                          "share"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "11+"
+                          },
+                          "label": {
+                            "const": "11 年及以上"
+                          },
+                          "paid": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "on_sale": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "share": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 7
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "conclusion": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,557 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "features.schema.json",
+  "title": "features：④ 功能投入",
+  "description": "字段和口径见 contracts/api.md 5.5",
+  "if": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "const": "not_ready"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "$ref": "common.schema.json#/$defs/not_ready"
+  },
+  "else": {
+    "allOf": [
+      {
+        "$ref": "common.schema.json#/$defs/ok"
+      },
+      {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "main",
+              "side",
+              "conclusion"
+            ],
+            "properties": {
+              "main": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "features",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "features": {
+                    "type": "array",
+                    "items": {
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "key",
+                            "label",
+                            "median_with",
+                            "median_without",
+                            "ratio",
+                            "n_with",
+                            "n_without"
+                          ],
+                          "properties": {
+                            "key": {
+                              "enum": [
+                                "supports_zh",
+                                "deck_verified",
+                                "mac",
+                                "linux",
+                                "early_access",
+                                "achievements",
+                                "cloud",
+                                "controller",
+                                "multiplayer",
+                                "remote_play_together",
+                                "trading_cards"
+                              ]
+                            },
+                            "label": {
+                              "$ref": "common.schema.json#/$defs/text"
+                            },
+                            "median_with": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 0,
+                              "description": "非负数，如中位数、价格"
+                            },
+                            "median_without": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 0,
+                              "description": "非负数，如中位数、价格"
+                            },
+                            "ratio": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 0,
+                              "description": "非负数，如中位数、价格"
+                            },
+                            "n_with": {
+                              "$ref": "common.schema.json#/$defs/count"
+                            },
+                            "n_without": {
+                              "$ref": "common.schema.json#/$defs/count"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "supports_zh"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "支持简中"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "deck_verified"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "Steam Deck 已验证"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "mac"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "Mac"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "linux"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "Linux"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "early_access"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "抢先体验"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "achievements"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "Steam 成就"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "cloud"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "Steam 云"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "controller"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "完全支持控制器"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "multiplayer"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "多人"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "remote_play_together"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "远程同乐"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "trading_cards"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "Steam 集换式卡牌"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "minItems": 11,
+                    "maxItems": 11
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "side": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "features",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "features": {
+                    "type": "array",
+                    "items": {
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "key",
+                            "label",
+                            "adoption",
+                            "n_with",
+                            "n_known"
+                          ],
+                          "properties": {
+                            "key": {
+                              "enum": [
+                                "supports_zh",
+                                "deck_verified",
+                                "mac",
+                                "linux",
+                                "early_access",
+                                "achievements",
+                                "cloud",
+                                "controller",
+                                "multiplayer",
+                                "remote_play_together",
+                                "trading_cards"
+                              ]
+                            },
+                            "label": {
+                              "$ref": "common.schema.json#/$defs/text"
+                            },
+                            "adoption": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "n_with": {
+                              "$ref": "common.schema.json#/$defs/count"
+                            },
+                            "n_known": {
+                              "$ref": "common.schema.json#/$defs/count"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "supports_zh"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "支持简中"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "deck_verified"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "Steam Deck 已验证"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "mac"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "Mac"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "linux"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "Linux"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "early_access"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "抢先体验"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "achievements"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "Steam 成就"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "cloud"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "Steam 云"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "controller"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "完全支持控制器"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "multiplayer"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "多人"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "remote_play_together"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "远程同乐"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "key": {
+                                "const": "trading_cards"
+                              }
+                            }
+                          },
+                          "then": {
+                            "properties": {
+                              "label": {
+                                "const": "Steam 集换式卡牌"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "minItems": 11,
+                    "maxItems": 11
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "conclusion": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  }
+}

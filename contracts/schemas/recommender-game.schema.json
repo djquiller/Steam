@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recommender-game.schema.json",
+  "title": "recommender-game：⑩ 关系网络图和推荐列表",
+  "description": "字段和口径见 contracts/api.md 5.13",
+  "if": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "const": "not_ready"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "$ref": "common.schema.json#/$defs/not_ready"
+  },
+  "else": {
+    "allOf": [
+      {
+        "$ref": "common.schema.json#/$defs/ok"
+      },
+      {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "game",
+              "recommendations"
+            ],
+            "properties": {
+              "game": {
+                "type": "object",
+                "required": [
+                  "appid",
+                  "name",
+                  "primary_tag",
+                  "is_free",
+                  "original_price",
+                  "positive_rate",
+                  "review_count"
+                ],
+                "properties": {
+                  "appid": {
+                    "$ref": "common.schema.json#/$defs/id"
+                  },
+                  "name": {
+                    "$ref": "common.schema.json#/$defs/text"
+                  },
+                  "primary_tag": {
+                    "anyOf": [
+                      {
+                        "$ref": "common.schema.json#/$defs/tag"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "is_free": {
+                    "type": "boolean"
+                  },
+                  "original_price": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "description": "非负数，如中位数、价格"
+                  },
+                  "positive_rate": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "review_count": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "recommendations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "appid",
+                    "name",
+                    "primary_tag",
+                    "is_free",
+                    "original_price",
+                    "positive_rate",
+                    "review_count",
+                    "rank",
+                    "similarity",
+                    "in_morelike"
+                  ],
+                  "properties": {
+                    "appid": {
+                      "$ref": "common.schema.json#/$defs/id"
+                    },
+                    "name": {
+                      "$ref": "common.schema.json#/$defs/text"
+                    },
+                    "primary_tag": {
+                      "anyOf": [
+                        {
+                          "$ref": "common.schema.json#/$defs/tag"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "is_free": {
+                      "type": "boolean"
+                    },
+                    "original_price": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "description": "非负数，如中位数、价格"
+                    },
+                    "positive_rate": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "review_count": {
+                      "$ref": "common.schema.json#/$defs/count"
+                    },
+                    "rank": {
+                      "$ref": "common.schema.json#/$defs/id"
+                    },
+                    "similarity": {
+                      "type": "number"
+                    },
+                    "in_morelike": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 10
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  }
+}

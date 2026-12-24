@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lifecycle.schema.json",
+  "title": "lifecycle：⑧ 运营周期",
+  "description": "字段和口径见 contracts/api.md 5.9",
+  "if": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "const": "not_ready"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "$ref": "common.schema.json#/$defs/not_ready"
+  },
+  "else": {
+    "allOf": [
+      {
+        "$ref": "common.schema.json#/$defs/ok"
+      },
+      {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "main",
+              "side",
+              "conclusion"
+            ],
+            "properties": {
+              "main": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "lines",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "lines": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "points"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "free"
+                          },
+                          "label": {
+                            "const": "免费"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "points": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "month",
+                                "median",
+                                "n"
+                              ],
+                              "properties": {
+                                "month": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 36
+                                },
+                                "median": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "n": {
+                                  "$ref": "common.schema.json#/$defs/count"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "minItems": 37,
+                            "maxItems": 37
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "points"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "paid"
+                          },
+                          "label": {
+                            "const": "付费"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "points": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "month",
+                                "median",
+                                "n"
+                              ],
+                              "properties": {
+                                "month": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 36
+                                },
+                                "median": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "n": {
+                                  "$ref": "common.schema.json#/$defs/count"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "minItems": 37,
+                            "maxItems": 37
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "side": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "games",
+                  "points",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "games": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "points": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "offset",
+                        "median",
+                        "n"
+                      ],
+                      "properties": {
+                        "offset": {
+                          "type": "integer",
+                          "minimum": -3,
+                          "maximum": 6
+                        },
+                        "median": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "description": "非负数，如中位数、价格"
+                        },
+                        "n": {
+                          "$ref": "common.schema.json#/$defs/count"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "minItems": 10,
+                    "maxItems": 10
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "conclusion": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  }
+}

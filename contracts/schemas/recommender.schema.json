@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recommender.schema.json",
+  "title": "recommender：⑩ 默认游戏和召回率",
+  "description": "字段和口径见 contracts/api.md 5.11",
+  "if": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "const": "not_ready"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "$ref": "common.schema.json#/$defs/not_ready"
+  },
+  "else": {
+    "allOf": [
+      {
+        "$ref": "common.schema.json#/$defs/ok"
+      },
+      {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "default_game",
+              "pool",
+              "candidates",
+              "weights",
+              "evaluation",
+              "conclusion"
+            ],
+            "properties": {
+              "default_game": {
+                "$ref": "common.schema.json#/$defs/game"
+              },
+              "pool": {
+                "$ref": "common.schema.json#/$defs/count"
+              },
+              "candidates": {
+                "$ref": "common.schema.json#/$defs/count"
+              },
+              "weights": {
+                "type": "object",
+                "required": [
+                  "content",
+                  "cf"
+                ],
+                "properties": {
+                  "content": {
+                    "$ref": "common.schema.json#/$defs/ratio"
+                  },
+                  "cf": {
+                    "$ref": "common.schema.json#/$defs/ratio"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "evaluation": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "ks",
+                  "methods",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "ks": {
+                    "const": [
+                      5,
+                      10,
+                      20
+                    ]
+                  },
+                  "methods": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "recall"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "content"
+                          },
+                          "label": {
+                            "const": "纯内容"
+                          },
+                          "recall": {
+                            "type": "array",
+                            "items": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "minItems": 3,
+                            "maxItems": 3
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "recall"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "cf"
+                          },
+                          "label": {
+                            "const": "纯协同"
+                          },
+                          "recall": {
+                            "type": "array",
+                            "items": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "minItems": 3,
+                            "maxItems": 3
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "recall"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "hybrid"
+                          },
+                          "label": {
+                            "const": "混合"
+                          },
+                          "recall": {
+                            "type": "array",
+                            "items": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "minItems": 3,
+                            "maxItems": 3
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 3
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "conclusion": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  }
+}

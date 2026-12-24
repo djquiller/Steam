@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supply.schema.json",
+  "title": "supply：① 供给趋势",
+  "description": "字段和口径见 contracts/api.md 5.2",
+  "if": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "const": "not_ready"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "$ref": "common.schema.json#/$defs/not_ready"
+  },
+  "else": {
+    "allOf": [
+      {
+        "$ref": "common.schema.json#/$defs/ok"
+      },
+      {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "main",
+              "side",
+              "conclusion"
+            ],
+            "properties": {
+              "main": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "years",
+                  "layers",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "years": {
+                    "const": [
+                      2010,
+                      2011,
+                      2012,
+                      2013,
+                      2014,
+                      2015,
+                      2016,
+                      2017,
+                      2018,
+                      2019,
+                      2020,
+                      2021,
+                      2022,
+                      2023,
+                      2024,
+                      2025,
+                      2026
+                    ]
+                  },
+                  "layers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "tag",
+                        "label",
+                        "counts"
+                      ],
+                      "properties": {
+                        "tag": {
+                          "anyOf": [
+                            {
+                              "$ref": "common.schema.json#/$defs/tag"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "label": {
+                          "$ref": "common.schema.json#/$defs/text"
+                        },
+                        "counts": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "minItems": 17,
+                          "maxItems": 17
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "maxItems": 9
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "side": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "bars",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "bars": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "tag",
+                        "games_2023",
+                        "games_2025",
+                        "growth"
+                      ],
+                      "properties": {
+                        "tag": {
+                          "$ref": "common.schema.json#/$defs/tag"
+                        },
+                        "games_2023": {
+                          "$ref": "common.schema.json#/$defs/count"
+                        },
+                        "games_2025": {
+                          "$ref": "common.schema.json#/$defs/count"
+                        },
+                        "growth": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": -1
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "maxItems": 8
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "conclusion": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  }
+}

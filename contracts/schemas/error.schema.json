@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "error.schema.json",
+  "title": "4xx 和 5xx 的响应体",
+  "description": "见 contracts/api.md 3.3",
+  "type": "object",
+  "required": [
+    "error",
+    "message"
+  ],
+  "properties": {
+    "error": {
+      "enum": [
+        "bad_request",
+        "not_found",
+        "method_not_allowed",
+        "internal_error"
+      ]
+    },
+    "message": {
+      "$ref": "common.schema.json#/$defs/text"
+    }
+  },
+  "additionalProperties": false
+}

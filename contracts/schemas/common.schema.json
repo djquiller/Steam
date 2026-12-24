@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "接口共用类型",
+  "$defs": {
+    "utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "description": "带 Z 的 UTC 时间，精确到秒"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0,
+      "description": "非负数，如中位数、价格"
+    },
+    "game": {
+      "type": "object",
+      "required": [
+        "appid",
+        "name"
+      ],
+      "properties": {
+        "appid": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tag": {
+      "type": "object",
+      "required": [
+        "tagid",
+        "name"
+      ],
+      "properties": {
+        "tagid": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "box": {
+      "type": "object",
+      "required": [
+        "low",
+        "q1",
+        "median",
+        "q3",
+        "high"
+      ],
+      "properties": {
+        "low": {
+          "$ref": "#/$defs/amount"
+        },
+        "q1": {
+          "$ref": "#/$defs/amount"
+        },
+        "median": {
+          "$ref": "#/$defs/amount"
+        },
+        "q3": {
+          "$ref": "#/$defs/amount"
+        },
+        "high": {
+          "$ref": "#/$defs/amount"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ok": {
+      "type": "object",
+      "required": [
+        "status",
+        "generated_at",
+        "data_as_of",
+        "notice",
+        "data"
+      ],
+      "properties": {
+        "status": {
+          "const": "ok"
+        },
+        "generated_at": {
+          "$ref": "#/$defs/utc"
+        },
+        "data_as_of": {
+          "$ref": "#/$defs/utc"
+        },
+        "notice": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "not_ready": {
+      "type": "object",
+      "required": [
+        "status",
+        "generated_at",
+        "data_as_of",
+        "notice",
+        "data"
+      ],
+      "properties": {
+        "status": {
+          "const": "not_ready"
+        },
+        "generated_at": {
+          "type": "null"
+        },
+        "data_as_of": {
+          "type": "null"
+        },
+        "notice": {
+          "$ref": "#/$defs/text"
+        },
+        "data": {
+          "type": "null"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

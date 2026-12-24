@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "curators.schema.json",
+  "title": "curators：⑨ 鉴赏家投放",
+  "description": "字段和口径见 contracts/api.md 5.10",
+  "if": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "const": "not_ready"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "$ref": "common.schema.json#/$defs/not_ready"
+  },
+  "else": {
+    "allOf": [
+      {
+        "$ref": "common.schema.json#/$defs/ok"
+      },
+      {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "main",
+              "side",
+              "conclusion"
+            ],
+            "properties": {
+              "main": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "curators",
+                  "tags",
+                  "cells",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "curators": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "curator_id",
+                        "name",
+                        "followers",
+                        "recommended"
+                      ],
+                      "properties": {
+                        "curator_id": {
+                          "$ref": "common.schema.json#/$defs/id"
+                        },
+                        "name": {
+                          "$ref": "common.schema.json#/$defs/text"
+                        },
+                        "followers": {
+                          "$ref": "common.schema.json#/$defs/count"
+                        },
+                        "recommended": {
+                          "$ref": "common.schema.json#/$defs/count"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "maxItems": 15
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "tag",
+                        "recommendations"
+                      ],
+                      "properties": {
+                        "tag": {
+                          "$ref": "common.schema.json#/$defs/tag"
+                        },
+                        "recommendations": {
+                          "$ref": "common.schema.json#/$defs/count"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "maxItems": 10
+                  },
+                  "cells": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "curator_id",
+                        "tagid",
+                        "share"
+                      ],
+                      "properties": {
+                        "curator_id": {
+                          "$ref": "common.schema.json#/$defs/id"
+                        },
+                        "tagid": {
+                          "$ref": "common.schema.json#/$defs/id"
+                        },
+                        "share": {
+                          "$ref": "common.schema.json#/$defs/ratio"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "maxItems": 150
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "side": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "bins",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "bins": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "0"
+                          },
+                          "label": {
+                            "const": "0 次"
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "median_reviews": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "非负数，如中位数、价格"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "1"
+                          },
+                          "label": {
+                            "const": "1 次"
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "median_reviews": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "非负数，如中位数、价格"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "2-3"
+                          },
+                          "label": {
+                            "const": "2–3 次"
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "median_reviews": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "非负数，如中位数、价格"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "4-10"
+                          },
+                          "label": {
+                            "const": "4–10 次"
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "median_reviews": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "非负数，如中位数、价格"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "11-30"
+                          },
+                          "label": {
+                            "const": "11–30 次"
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "median_reviews": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "非负数，如中位数、价格"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "31+"
+                          },
+                          "label": {
+                            "const": "31 次及以上"
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "median_reviews": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "非负数，如中位数、价格"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 6
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "conclusion": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  }
+}

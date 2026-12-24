@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pricing.schema.json",
+  "title": "pricing：⑤ 定价区间",
+  "description": "字段和口径见 contracts/api.md 5.6",
+  "if": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "const": "not_ready"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "$ref": "common.schema.json#/$defs/not_ready"
+  },
+  "else": {
+    "allOf": [
+      {
+        "$ref": "common.schema.json#/$defs/ok"
+      },
+      {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "main",
+              "side",
+              "conclusion"
+            ],
+            "properties": {
+              "main": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "tiers",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "tiers": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "free"
+                          },
+                          "label": {
+                            "const": "免费"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "0-10"
+                          },
+                          "label": {
+                            "const": "0–10 元"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "10-30"
+                          },
+                          "label": {
+                            "const": "10–30 元"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "30-50"
+                          },
+                          "label": {
+                            "const": "30–50 元"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "50-100"
+                          },
+                          "label": {
+                            "const": "50–100 元"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "100-200"
+                          },
+                          "label": {
+                            "const": "100–200 元"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "key",
+                          "label",
+                          "n",
+                          "box"
+                        ],
+                        "properties": {
+                          "key": {
+                            "const": "200+"
+                          },
+                          "label": {
+                            "const": "200 元及以上"
+                          },
+                          "n": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "box": {
+                            "anyOf": [
+                              {
+                                "$ref": "common.schema.json#/$defs/box"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 7
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "side": {
+                "type": "null"
+              },
+              "conclusion": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  }
+}

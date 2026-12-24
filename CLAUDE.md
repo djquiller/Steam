@@ -4,7 +4,7 @@
 
 ## 开始工作
 
-- 先读[规格](docs/spec.md)，需求、优先级和进度以它为准。采集和清洗口径以[运行约定](contracts/conventions.md)为准。术语按[术语表](docs/GLOSSARY.md)，查阅方法见[领域文档指南](docs/agents/domain.md)。
+- 先读[规格](docs/spec.md)，需求、优先级和进度以它为准。采集和清洗口径以[运行约定](contracts/conventions.md)为准，分析结果的接口以[接口约定](contracts/api.md)为准。术语按[术语表](docs/GLOSSARY.md)，查阅方法见[领域文档指南](docs/agents/domain.md)。
 - 核对课程交付物时读作者本机的 `docs/refs/项目考核.md`。
 - 文档、注释和提交信息用中文。代码标识符、文件名和字段名用英文。
 
@@ -31,7 +31,7 @@
 
 ## 约定和测试
 
-`contracts/` 存放[采集和清洗约定](contracts/README.md)。
+`contracts/` 存放[采集、清洗和接口约定](contracts/README.md)。
 
 - 只测外部行为，内部重构时保持测试不变。后端用录制样本跑完整管线，并断言核心数值。
 - 核心数值的期望值根据录制样本和规格独立计算，不参考后端代码，也不能拿管线输出代替。数值不符时先按规格查管线，有依据证明期望值算错才能改期望值。
@@ -45,7 +45,7 @@ Windows 11，Spark 3.5.10 本地模式，JDK 17，`.conda/` 中的 Python 3.11�
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\backend\scripts\setup.ps1              # 安装或更新环境
 .\.conda\python.exe -m pytest backend -q                                                        # 全部后端测试
-.\.conda\python.exe -B -m pytest contracts/tests -q -p no:cacheprovider                         # 回放夹具测试
+.\.conda\python.exe -B -m pytest contracts/tests -q -p no:cacheprovider                         # 回放夹具和接口契约测试
 ```
 
 - 文件都留在项目根目录内。依赖缓存、浏览器、临时目录和 Spark 检查点都放在 `data/` 下，不写入用户目录。

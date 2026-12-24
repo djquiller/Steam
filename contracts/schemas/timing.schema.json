@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "timing.schema.json",
+  "title": "timing：⑦ 发售档期",
+  "description": "字段和口径见 contracts/api.md 5.8",
+  "if": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "const": "not_ready"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "$ref": "common.schema.json#/$defs/not_ready"
+  },
+  "else": {
+    "allOf": [
+      {
+        "$ref": "common.schema.json#/$defs/ok"
+      },
+      {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "main",
+              "side",
+              "conclusion"
+            ],
+            "properties": {
+              "main": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "cells",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "cells": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "month",
+                        "weekday",
+                        "games"
+                      ],
+                      "properties": {
+                        "month": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 12
+                        },
+                        "weekday": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 7
+                        },
+                        "games": {
+                          "$ref": "common.schema.json#/$defs/count"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "minItems": 84,
+                    "maxItems": 84
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "side": {
+                "type": "object",
+                "required": [
+                  "n",
+                  "weekdays",
+                  "note"
+                ],
+                "properties": {
+                  "n": {
+                    "$ref": "common.schema.json#/$defs/count"
+                  },
+                  "weekdays": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "weekday",
+                          "label",
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "weekday": {
+                            "const": 1
+                          },
+                          "label": {
+                            "const": "周一"
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "median_reviews": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "非负数，如中位数、价格"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "weekday",
+                          "label",
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "weekday": {
+                            "const": 2
+                          },
+                          "label": {
+                            "const": "周二"
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "median_reviews": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "非负数，如中位数、价格"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "weekday",
+                          "label",
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "weekday": {
+                            "const": 3
+                          },
+                          "label": {
+                            "const": "周三"
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "median_reviews": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "非负数，如中位数、价格"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "weekday",
+                          "label",
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "weekday": {
+                            "const": 4
+                          },
+                          "label": {
+                            "const": "周四"
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "median_reviews": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "非负数，如中位数、价格"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "weekday",
+                          "label",
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "weekday": {
+                            "const": 5
+                          },
+                          "label": {
+                            "const": "周五"
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "median_reviews": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "非负数，如中位数、价格"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "weekday",
+                          "label",
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "weekday": {
+                            "const": 6
+                          },
+                          "label": {
+                            "const": "周六"
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "median_reviews": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "非负数，如中位数、价格"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "weekday",
+                          "label",
+                          "games",
+                          "median_reviews"
+                        ],
+                        "properties": {
+                          "weekday": {
+                            "const": 7
+                          },
+                          "label": {
+                            "const": "周日"
+                          },
+                          "games": {
+                            "$ref": "common.schema.json#/$defs/count"
+                          },
+                          "median_reviews": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "description": "非负数，如中位数、价格"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 7
+                  },
+                  "note": {
+                    "$ref": "common.schema.json#/$defs/note"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "conclusion": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  }
+}

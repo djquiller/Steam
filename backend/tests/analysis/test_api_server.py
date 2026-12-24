@@ -1,11 +1,11 @@
-"""只读 API 的外部行为：未就绪、错误响应体，以及结果与清单不一致时拒绝启动。"""
+"""只读 API 的外部行为：未就绪、错误响应体、大屏页面，以及结果与清单不一致时拒绝启动。"""
 
 import json
 import shutil
 
 import pytest
 
-from backend.api.app import create_app
+from backend.api.app import PAGE, create_app
 from backend.tests.analysis.client import failure, fetch, serve
 from contracts.tools.check import codes
 
@@ -44,6 +44,48 @@ def test_error_bodies(api):
     # 首尾空白不计入长度；未约定的查询参数忽略。
     assert fetch(api, "recommender-search", "/api/v1/recommender/search?q=%20" + "a" * 100 + "%20")
     assert fetch(api, "overview", "/api/v1/overview?unused=1")["status"] == "ok"
+
+
+def test_serves_dashboard_page_at_root(tmp_path):
+    # 大屏与接口同源：/ 返回页面原文，结果未生成时页面照常返回，接口为 not_ready。
+    page = tmp_path / "page.html"
+    page.write_text("<!DOCTYPE html><title>大屏</title>", encoding="utf-8")
+    with serve(create_app(tmp_path, page)) as client:
+        response = client.get("/")
+        assert response.status_code == 200
+        assert response.headers["content-type"].startswith("text/html")
+        assert response.content == page.read_bytes()
+        assert fetch(client, "overview")["status"] == "not_ready"
+        failure(client, "POST", "/", 405, "method_not_allowed")
+    with serve(create_app(tmp_path, tmp_path / "missing.html")) as client:
+        failure(client, "GET", "/", 404, "not_found")
+    # 默认托管仓库里的单文件大屏。
+    with serve(create_app(tmp_path)) as client:
+        assert client.get("/").content == PAGE.read_bytes()
+
+
+def test_serves_chart_library_next_to_page(tmp_path):
+    # 页面引用的图表库与页面同源：页面目录下的 vendor/echarts.min.js 按同一相对路径原样返回。
+    folder = tmp_path / "web"
+    (folder / "vendor").mkdir(parents=True)
+    page = folder / "index.html"
+    page.write_text("<!DOCTYPE html><title>大屏</title>", encoding="utf-8")
+    script = folder / "vendor/echarts.min.js"
+    script.write_text("window.echarts = {};", encoding="utf-8")
+    with serve(create_app(tmp_path, page)) as client:
+        response = client.get("/vendor/echarts.min.js")
+        assert response.status_code == 200
+        assert response.headers["content-type"].startswith("text/javascript")
+        assert response.content == script.read_bytes()
+        failure(client, "POST", "/vendor/echarts.min.js", 405, "method_not_allowed")
+        failure(client, "GET", "/vendor/other.js", 404, "not_found")
+    script.unlink()
+    with serve(create_app(tmp_path, page)) as client:
+        failure(client, "GET", "/vendor/echarts.min.js", 404, "not_found")
+    # 默认托管仓库里的图表库，页面从同源加载它。
+    with serve(create_app(tmp_path)) as client:
+        assert client.get("/vendor/echarts.min.js").content == (PAGE.parent / "vendor/echarts.min.js").read_bytes()
+        assert b'src="/vendor/echarts.min.js"' in client.get("/").content
 
 
 def test_refuses_to_start_when_results_do_not_match(analysis, tmp_path):

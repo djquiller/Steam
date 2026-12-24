@@ -1,4 +1,4 @@
-"""只读 API。启动时核对分析清单并读入结果文件，运行中不重读文件、不读清洗表、不启动 Spark。"""
+"""只读 API。启动时核对分析清单并读入结果文件、大屏页面和图表库，运行中不重读文件、不读清洗表、不启动 Spark。"""
 
 import hashlib
 import json
@@ -11,6 +11,8 @@ from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException
 
 PREFIX = "/api/v1"
+PAGE = Path(__file__).resolve().parents[2] / "frontend/index.html"
+SCRIPT = "vendor/echarts.min.js"  # 页面引用的图表库：放在页面所在目录下，按同一相对路径提供
 # 结果文件名就是代号的接口，顺序同 api.md 第 2 节。
 FILE_CODES = ("overview", "supply", "concentration", "opportunity", "features", "pricing", "discounts",
               "timing", "lifecycle", "curators", "recommender")
@@ -94,17 +96,37 @@ class Recommender:
         return self.reply({"game": fields, "recommendations": game["recommendations"]})
 
 
+def _read(path):
+    return path.read_bytes() if path.is_file() else None
+
+
 def _error(status, error, message=None):
     return JSONResponse({"error": error, "message": message or MESSAGES[error]}, status_code=status)
 
 
-def create_app(data):
+def create_app(data, page=PAGE):
     bodies = load_results(data)
     recommender = Recommender(bodies[GAMES]) if GAMES in bodies else None
+    page = Path(page)
+    html, script = _read(page), _read(page.parent / SCRIPT)
     app = FastAPI(openapi_url=None, docs_url=None, redoc_url=None)
 
     def reply(blob):
         return Response(content=blob, media_type="application/json")
+
+    def static(blob, media_type, missing):
+        if blob is None:
+            raise ApiError(404, "not_found", missing)
+        return Response(content=blob, media_type=media_type, headers={"Cache-Control": "no-cache"})
+
+    # 大屏与接口同源，页面用相对路径请求 /api/v1/… 和图表库。文件不存在时对应路径返回 404。
+    @app.get("/")
+    def index():
+        return static(html, "text/html; charset=utf-8", "大屏页面不存在。")
+
+    @app.get(f"/{SCRIPT}")
+    def chart_library():
+        return static(script, "text/javascript; charset=utf-8", "图表库文件不存在。")
 
     for code in FILE_CODES:
         app.add_api_route(f"{PREFIX}/{code}", lambda code=code: reply(bodies.get(code, NOT_READY)),

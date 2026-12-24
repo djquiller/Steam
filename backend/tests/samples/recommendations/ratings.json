@@ -1,0 +1,261 @@
+{
+  "status": 200,
+  "body": {
+    "start": 0,
+    "pagesize": 50,
+    "total_count": 870,
+    "items": [
+      {
+        "appid": 1203620,
+        "attitude": "recommended",
+        "review_date": "2026-12-02"
+      },
+      {
+        "appid": 4115450,
+        "attitude": "recommended",
+        "review_date": "2026-12-02"
+      },
+      {
+        "appid": 3695930,
+        "attitude": "recommended",
+        "review_date": "2026-11-02"
+      },
+      {
+        "appid": 4435490,
+        "attitude": "recommended",
+        "review_date": "2026-11-02"
+      },
+      {
+        "appid": 1636440,
+        "attitude": "recommended",
+        "review_date": "2026-09-29"
+      },
+      {
+        "appid": 1221950,
+        "attitude": "recommended",
+        "review_date": "2026-09-29"
+      },
+      {
+        "appid": 2288340,
+        "attitude": "recommended",
+        "review_date": "2026-09-29"
+      },
+      {
+        "appid": 4738010,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 3412490,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 2285020,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 2320980,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 2088020,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 2818700,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 4882000,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 2514330,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 3106270,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 4694470,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 4149610,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 2087540,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 5095490,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 5189770,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 3427820,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 2403830,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 2121510,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 1911870,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 4530680,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 2235200,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 4517160,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 3419520,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 2315050,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 3310570,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 4380860,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 4027620,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 4115520,
+        "attitude": "informational",
+        "review_date": "2026-09-21"
+      },
+      {
+        "appid": 1368140,
+        "attitude": "recommended",
+        "review_date": "2026-09-02"
+      },
+      {
+        "appid": 4113940,
+        "attitude": "recommended",
+        "review_date": "2026-09-02"
+      },
+      {
+        "appid": 2142790,
+        "attitude": "recommended",
+        "review_date": "2026-09-02"
+      },
+      {
+        "appid": 2492670,
+        "attitude": "recommended",
+        "review_date": "2026-09-02"
+      },
+      {
+        "appid": 3751260,
+        "attitude": "recommended",
+        "review_date": "2026-09-02"
+      },
+      {
+        "appid": 3641010,
+        "attitude": "recommended",
+        "review_date": "2026-06-30"
+      },
+      {
+        "appid": 4704690,
+        "attitude": "recommended",
+        "review_date": "2026-06-30"
+      },
+      {
+        "appid": 2843060,
+        "attitude": "informational",
+        "review_date": "2026-06-10"
+      },
+      {
+        "appid": 3335310,
+        "attitude": "informational",
+        "review_date": "2026-06-10"
+      },
+      {
+        "appid": 3230960,
+        "attitude": "informational",
+        "review_date": "2026-06-10"
+      },
+      {
+        "appid": 2459030,
+        "attitude": "informational",
+        "review_date": "2026-06-10"
+      },
+      {
+        "appid": 3864580,
+        "attitude": "informational",
+        "review_date": "2026-06-10"
+      },
+      {
+        "appid": 4102480,
+        "attitude": "informational",
+        "review_date": "2026-06-10"
+      },
+      {
+        "appid": 4199910,
+        "attitude": "informational",
+        "review_date": "2026-06-10"
+      },
+      {
+        "appid": 3327430,
+        "attitude": "informational",
+        "review_date": "2026-06-10"
+      },
+      {
+        "appid": 3660710,
+        "attitude": "informational",
+        "review_date": "2026-06-10"
+      }
+    ],
+    "success": true
+  }
+}

@@ -1,0 +1,875 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "month": "Last 30 Days",
+      "avg": 603413.02,
+      "peak": 1116476
+    },
+    {
+      "month": "November 2026",
+      "avg": 552095.98,
+      "peak": 887080
+    },
+    {
+      "month": "October 2026",
+      "avg": 648200.26,
+      "peak": 1096364
+    },
+    {
+      "month": "September 2026",
+      "avg": 571294.32,
+      "peak": 919002
+    },
+    {
+      "month": "August 2026",
+      "avg": 617077.9,
+      "peak": 981123
+    },
+    {
+      "month": "July 2026",
+      "avg": 545528.29,
+      "peak": 860019
+    },
+    {
+      "month": "June 2026",
+      "avg": 466001.97,
+      "peak": 862639
+    },
+    {
+      "month": "May 2026",
+      "avg": 422693.28,
+      "peak": 664213
+    },
+    {
+      "month": "April 2026",
+      "avg": 425918.58,
+      "peak": 695006
+    },
+    {
+      "month": "March 2026",
+      "avg": 477855.57,
+      "peak": 859016
+    },
+    {
+      "month": "February 2026",
+      "avg": 597009.82,
+      "peak": 869734
+    },
+    {
+      "month": "January 2026",
+      "avg": 569324.18,
+      "peak": 855690
+    },
+    {
+      "month": "December 2025",
+      "avg": 594289.94,
+      "peak": 903542
+    },
+    {
+      "month": "November 2025",
+      "avg": 583743.77,
+      "peak": 903303
+    },
+    {
+      "month": "October 2025",
+      "avg": 538998.03,
+      "peak": 858940
+    },
+    {
+      "month": "September 2025",
+      "avg": 580820.63,
+      "peak": 953869
+    },
+    {
+      "month": "August 2025",
+      "avg": 532355.19,
+      "peak": 818732
+    },
+    {
+      "month": "July 2025",
+      "avg": 426672.67,
+      "peak": 657349
+    },
+    {
+      "month": "June 2025",
+      "avg": 411123.31,
+      "peak": 650259
+    },
+    {
+      "month": "May 2025",
+      "avg": 408987.68,
+      "peak": 657074
+    },
+    {
+      "month": "April 2025",
+      "avg": 393173.22,
+      "peak": 630716
+    },
+    {
+      "month": "March 2025",
+      "avg": 402851.23,
+      "peak": 656279
+    },
+    {
+      "month": "February 2025",
+      "avg": 431748.69,
+      "peak": 708043
+    },
+    {
+      "month": "January 2025",
+      "avg": 446491.16,
+      "peak": 719825
+    },
+    {
+      "month": "December 2024",
+      "avg": 437635.69,
+      "peak": 744163
+    },
+    {
+      "month": "November 2024",
+      "avg": 454956.21,
+      "peak": 797599
+    },
+    {
+      "month": "October 2024",
+      "avg": 410681.51,
+      "peak": 706726
+    },
+    {
+      "month": "September 2024",
+      "avg": 426811.67,
+      "peak": 726385
+    },
+    {
+      "month": "August 2024",
+      "avg": 449798.09,
+      "peak": 734381
+    },
+    {
+      "month": "July 2024",
+      "avg": 475393.65,
+      "peak": 801126
+    },
+    {
+      "month": "June 2024",
+      "avg": 486674.34,
+      "peak": 869492
+    },
+    {
+      "month": "May 2024",
+      "avg": 512919.2,
+      "peak": 943059
+    },
+    {
+      "month": "April 2024",
+      "avg": 456550.81,
+      "peak": 921133
+    },
+    {
+      "month": "March 2024",
+      "avg": 428918.55,
+      "peak": 729865
+    },
+    {
+      "month": "February 2024",
+      "avg": 427922.41,
+      "peak": 741290
+    },
+    {
+      "month": "January 2024",
+      "avg": 440229.36,
+      "peak": 736488
+    },
+    {
+      "month": "December 2023",
+      "avg": 435517.65,
+      "peak": 802728
+    },
+    {
+      "month": "November 2023",
+      "avg": 433727.63,
+      "peak": 767353
+    },
+    {
+      "month": "October 2023",
+      "avg": 435620.98,
+      "peak": 780443
+    },
+    {
+      "month": "September 2023",
+      "avg": 437273.4,
+      "peak": 777466
+    },
+    {
+      "month": "August 2023",
+      "avg": 444319.24,
+      "peak": 855495
+    },
+    {
+      "month": "July 2023",
+      "avg": 438510.22,
+      "peak": 702381
+    },
+    {
+      "month": "June 2023",
+      "avg": 421336.42,
+      "peak": 679525
+    },
+    {
+      "month": "May 2023",
+      "avg": 433220.69,
+      "peak": 711816
+    },
+    {
+      "month": "April 2023",
+      "avg": 429226.47,
+      "peak": 809580
+    },
+    {
+      "month": "March 2023",
+      "avg": 418744.49,
+      "peak": 752617
+    },
+    {
+      "month": "February 2023",
+      "avg": 401847.04,
+      "peak": 680746
+    },
+    {
+      "month": "January 2023",
+      "avg": 428296.61,
+      "peak": 764490
+    },
+    {
+      "month": "December 2022",
+      "avg": 468545.02,
+      "peak": 827395
+    },
+    {
+      "month": "November 2022",
+      "avg": 523684.06,
+      "peak": 990057
+    },
+    {
+      "month": "October 2022",
+      "avg": 456302.65,
+      "peak": 1038848
+    },
+    {
+      "month": "September 2022",
+      "avg": 490724.86,
+      "peak": 867484
+    },
+    {
+      "month": "August 2022",
+      "avg": 468466.87,
+      "peak": 747231
+    },
+    {
+      "month": "July 2022",
+      "avg": 444594.56,
+      "peak": 684842
+    },
+    {
+      "month": "June 2022",
+      "avg": 458143.51,
+      "peak": 699592
+    },
+    {
+      "month": "May 2022",
+      "avg": 446916.9,
+      "peak": 691586
+    },
+    {
+      "month": "April 2022",
+      "avg": 451826.77,
+      "peak": 730168
+    },
+    {
+      "month": "March 2022",
+      "avg": 448723.6,
+      "peak": 740784
+    },
+    {
+      "month": "February 2022",
+      "avg": 450200.14,
+      "peak": 725851
+    },
+    {
+      "month": "January 2022",
+      "avg": 485791.43,
+      "peak": 786118
+    },
+    {
+      "month": "December 2021",
+      "avg": 449297.37,
+      "peak": 756170
+    },
+    {
+      "month": "November 2021",
+      "avg": 448860.53,
+      "peak": 747506
+    },
+    {
+      "month": "October 2021",
+      "avg": 450761.44,
+      "peak": 752482
+    },
+    {
+      "month": "September 2021",
+      "avg": 391082.08,
+      "peak": 666838
+    },
+    {
+      "month": "August 2021",
+      "avg": 424980.17,
+      "peak": 699613
+    },
+    {
+      "month": "July 2021",
+      "avg": 423156.18,
+      "peak": 707406
+    },
+    {
+      "month": "June 2021",
+      "avg": 421509.96,
+      "peak": 734277
+    },
+    {
+      "month": "May 2021",
+      "avg": 415144.96,
+      "peak": 672307
+    },
+    {
+      "month": "April 2021",
+      "avg": 413784.97,
+      "peak": 705534
+    },
+    {
+      "month": "March 2021",
+      "avg": 390412.76,
+      "peak": 648875
+    },
+    {
+      "month": "February 2021",
+      "avg": 404832.13,
+      "peak": 651615
+    },
+    {
+      "month": "January 2021",
+      "avg": 432671.65,
+      "peak": 694613
+    },
+    {
+      "month": "December 2020",
+      "avg": 422552.32,
+      "peak": 697833
+    },
+    {
+      "month": "November 2020",
+      "avg": 425904.83,
+      "peak": 711824
+    },
+    {
+      "month": "October 2020",
+      "avg": 406361.36,
+      "peak": 723280
+    },
+    {
+      "month": "September 2020",
+      "avg": 408609.78,
+      "peak": 670547
+    },
+    {
+      "month": "August 2020",
+      "avg": 429717.12,
+      "peak": 666138
+    },
+    {
+      "month": "July 2020",
+      "avg": 450213.99,
+      "peak": 712610
+    },
+    {
+      "month": "June 2020",
+      "avg": 457184.42,
+      "peak": 733294
+    },
+    {
+      "month": "May 2020",
+      "avg": 484189.02,
+      "peak": 793135
+    },
+    {
+      "month": "April 2020",
+      "avg": 493300.27,
+      "peak": 801121
+    },
+    {
+      "month": "March 2020",
+      "avg": 437147.36,
+      "peak": 743933
+    },
+    {
+      "month": "February 2020",
+      "avg": 405978.65,
+      "peak": 663812
+    },
+    {
+      "month": "January 2020",
+      "avg": 378925.43,
+      "peak": 616415
+    },
+    {
+      "month": "December 2019",
+      "avg": 384179.76,
+      "peak": 685165
+    },
+    {
+      "month": "November 2019",
+      "avg": 401931.8,
+      "peak": 708517
+    },
+    {
+      "month": "October 2019",
+      "avg": 388355.86,
+      "peak": 739924
+    },
+    {
+      "month": "September 2019",
+      "avg": 421971.24,
+      "peak": 753996
+    },
+    {
+      "month": "August 2019",
+      "avg": 467148.29,
+      "peak": 826690
+    },
+    {
+      "month": "July 2019",
+      "avg": 464787.61,
+      "peak": 779160
+    },
+    {
+      "month": "June 2019",
+      "avg": 507528.44,
+      "peak": 865374
+    },
+    {
+      "month": "May 2019",
+      "avg": 548523.18,
+      "peak": 997341
+    },
+    {
+      "month": "April 2019",
+      "avg": 520218.98,
+      "peak": 971545
+    },
+    {
+      "month": "March 2019",
+      "avg": 586505.85,
+      "peak": 1033925
+    },
+    {
+      "month": "February 2019",
+      "avg": 564909.67,
+      "peak": 964921
+    },
+    {
+      "month": "January 2019",
+      "avg": 475747.0,
+      "peak": 874888
+    },
+    {
+      "month": "December 2018",
+      "avg": 439367.83,
+      "peak": 765422
+    },
+    {
+      "month": "November 2018",
+      "avg": 461073.48,
+      "peak": 826053
+    },
+    {
+      "month": "October 2018",
+      "avg": 431173.91,
+      "peak": 739643
+    },
+    {
+      "month": "September 2018",
+      "avg": 466470.74,
+      "peak": 826166
+    },
+    {
+      "month": "August 2018",
+      "avg": 476101.08,
+      "peak": 829281
+    },
+    {
+      "month": "July 2018",
+      "avg": 441714.35,
+      "peak": 701582
+    },
+    {
+      "month": "June 2018",
+      "avg": 473900.0,
+      "peak": 796886
+    },
+    {
+      "month": "May 2018",
+      "avg": 474325.87,
+      "peak": 844713
+    },
+    {
+      "month": "April 2018",
+      "avg": 430340.94,
+      "peak": 733214
+    },
+    {
+      "month": "March 2018",
+      "avg": 437262.35,
+      "peak": 773897
+    },
+    {
+      "month": "February 2018",
+      "avg": 438847.72,
+      "peak": 779299
+    },
+    {
+      "month": "January 2018",
+      "avg": 486861.91,
+      "peak": 778627
+    },
+    {
+      "month": "December 2017",
+      "avg": 513074.33,
+      "peak": 864939
+    },
+    {
+      "month": "November 2017",
+      "avg": 487381.24,
+      "peak": 861173
+    },
+    {
+      "month": "October 2017",
+      "avg": 466126.79,
+      "peak": 832550
+    },
+    {
+      "month": "September 2017",
+      "avg": 491450.16,
+      "peak": 829555
+    },
+    {
+      "month": "August 2017",
+      "avg": 556496.3,
+      "peak": 876395
+    },
+    {
+      "month": "July 2017",
+      "avg": 498444.38,
+      "peak": 824297
+    },
+    {
+      "month": "June 2017",
+      "avg": 555289.07,
+      "peak": 923122
+    },
+    {
+      "month": "May 2017",
+      "avg": 567526.42,
+      "peak": 972876
+    },
+    {
+      "month": "April 2017",
+      "avg": 540278.03,
+      "peak": 921318
+    },
+    {
+      "month": "March 2017",
+      "avg": 548435.44,
+      "peak": 956232
+    },
+    {
+      "month": "February 2017",
+      "avg": 591567.25,
+      "peak": 1040877
+    },
+    {
+      "month": "January 2017",
+      "avg": 580281.47,
+      "peak": 1007451
+    },
+    {
+      "month": "December 2016",
+      "avg": 593920.6,
+      "peak": 1014671
+    },
+    {
+      "month": "November 2016",
+      "avg": 584251.33,
+      "peak": 1007270
+    },
+    {
+      "month": "October 2016",
+      "avg": 639355.14,
+      "peak": 1141191
+    },
+    {
+      "month": "September 2016",
+      "avg": 622583.9,
+      "peak": 1064377
+    },
+    {
+      "month": "August 2016",
+      "avg": 666013.05,
+      "peak": 1117519
+    },
+    {
+      "month": "July 2016",
+      "avg": 638212.65,
+      "peak": 1084198
+    },
+    {
+      "month": "June 2016",
+      "avg": 640226.98,
+      "peak": 1095994
+    },
+    {
+      "month": "May 2016",
+      "avg": 623798.67,
+      "peak": 1075307
+    },
+    {
+      "month": "April 2016",
+      "avg": 656944.37,
+      "peak": 1164041
+    },
+    {
+      "month": "March 2016",
+      "avg": 672554.89,
+      "peak": 1291328
+    },
+    {
+      "month": "February 2016",
+      "avg": 709178.26,
+      "peak": 1248394
+    },
+    {
+      "month": "January 2016",
+      "avg": 612174.78,
+      "peak": 1067949
+    },
+    {
+      "month": "December 2015",
+      "avg": 573344.25,
+      "peak": 999452
+    },
+    {
+      "month": "November 2015",
+      "avg": 539536.33,
+      "peak": 943635
+    },
+    {
+      "month": "October 2015",
+      "avg": 521941.72,
+      "peak": 917306
+    },
+    {
+      "month": "September 2015",
+      "avg": 508156.85,
+      "peak": 888728
+    },
+    {
+      "month": "August 2015",
+      "avg": 606943.98,
+      "peak": 933942
+    },
+    {
+      "month": "July 2015",
+      "avg": 554991.01,
+      "peak": 877264
+    },
+    {
+      "month": "June 2015",
+      "avg": 568448.32,
+      "peak": 913997
+    },
+    {
+      "month": "May 2015",
+      "avg": 580348.42,
+      "peak": 967674
+    },
+    {
+      "month": "April 2015",
+      "avg": 526061.73,
+      "peak": 929677
+    },
+    {
+      "month": "March 2015",
+      "avg": 571713.15,
+      "peak": 1213940
+    },
+    {
+      "month": "February 2015",
+      "avg": 628970.41,
+      "peak": 1262612
+    },
+    {
+      "month": "January 2015",
+      "avg": 558504.33,
+      "peak": 961737
+    },
+    {
+      "month": "December 2014",
+      "avg": 523940.32,
+      "peak": 936583
+    },
+    {
+      "month": "November 2014",
+      "avg": 528789.8,
+      "peak": 963810
+    },
+    {
+      "month": "October 2014",
+      "avg": 495693.04,
+      "peak": 880655
+    },
+    {
+      "month": "September 2014",
+      "avg": 477998.45,
+      "peak": 864261
+    },
+    {
+      "month": "August 2014",
+      "avg": 490883.89,
+      "peak": 774319
+    },
+    {
+      "month": "July 2014",
+      "avg": 537018.66,
+      "peak": 874975
+    },
+    {
+      "month": "June 2014",
+      "avg": 513783.06,
+      "peak": 833145
+    },
+    {
+      "month": "May 2014",
+      "avg": 482387.24,
+      "peak": 843024
+    },
+    {
+      "month": "April 2014",
+      "avg": 421710.21,
+      "peak": 734998
+    },
+    {
+      "month": "March 2014",
+      "avg": 409755.56,
+      "peak": 698197
+    },
+    {
+      "month": "February 2014",
+      "avg": 421114.2,
+      "peak": 738682
+    },
+    {
+      "month": "January 2014",
+      "avg": 393860.32,
+      "peak": 673496
+    },
+    {
+      "month": "December 2013",
+      "avg": 366606.49,
+      "peak": 685503
+    },
+    {
+      "month": "November 2013",
+      "avg": 348246.37,
+      "peak": 702792
+    },
+    {
+      "month": "October 2013",
+      "avg": 329677.64,
+      "peak": 581615
+    },
+    {
+      "month": "September 2013",
+      "avg": 312424.76,
+      "peak": 566715
+    },
+    {
+      "month": "August 2013",
+      "avg": 330720.07,
+      "peak": 520532
+    },
+    {
+      "month": "July 2013",
+      "avg": 237800.08,
+      "peak": 422617
+    },
+    {
+      "month": "June 2013",
+      "avg": 210224.82,
+      "peak": 326160
+    },
+    {
+      "month": "May 2013",
+      "avg": 194363.84,
+      "peak": 325815
+    },
+    {
+      "month": "April 2013",
+      "avg": 174835.73,
+      "peak": 299667
+    },
+    {
+      "month": "March 2013",
+      "avg": 180878.9,
+      "peak": 325598
+    },
+    {
+      "month": "February 2013",
+      "avg": 166972.97,
+      "peak": 283870
+    },
+    {
+      "month": "January 2013",
+      "avg": 147748.14,
+      "peak": 260989
+    },
+    {
+      "month": "December 2012",
+      "avg": 121924.42,
+      "peak": 213521
+    },
+    {
+      "month": "November 2012",
+      "avg": 101077.43,
+      "peak": 169631
+    },
+    {
+      "month": "October 2012",
+      "avg": 75965.44,
+      "peak": 171860
+    },
+    {
+      "month": "September 2012",
+      "avg": 61867.68,
+      "peak": 118724
+    },
+    {
+      "month": "August 2012",
+      "avg": 55768.61,
+      "peak": 108689
+    },
+    {
+      "month": "July 2012",
+      "avg": 52721.05,
+      "peak": 75041
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "status": 200,
+  "body": {
+    "570": {
+      "success": true,
+      "data": {
+        "developers": [
+          "Valve"
+        ],
+        "publishers": [
+          "Valve"
+        ],
+        "platforms": {
+          "windows": true,
+          "mac": true,
+          "linux": true
+        },
+        "release_date": {
+          "coming_soon": false,
+          "date": "2013 年 7 月 9 日"
+        }
+      }
+    }
+  }
+}

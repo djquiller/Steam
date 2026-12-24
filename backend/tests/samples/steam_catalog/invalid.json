@@ -1,0 +1,9 @@
+{
+  "status": 200,
+  "body": {
+    "response": {
+      "metadata": {"start": 1000, "count": 1, "total_matching_records": 1001},
+      "store_items": [{"id": 91900, "success": 1, "visible": true, "type": 0, "name": "缺少标识的条目"}]
+    }
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "status": 200,
+  "body": {
+    "response": {
+      "categories": [
+        {
+          "categoryid": 10,
+          "display_name": "游戏试用版"
+        },
+        {
+          "categoryid": 21,
+          "display_name": "DLC"
+        },
+        {
+          "categoryid": 19,
+          "display_name": "Mods"
+        },
+        {
+          "categoryid": 7,
+          "display_name": "模组（限 HL1）"
+        },
+        {
+          "categoryid": 6,
+          "display_name": "模组（限 HL2）"
+        },
+        {
+          "categoryid": 2,
+          "display_name": "单人"
+        },
+        {
+          "categoryid": 1,
+          "display_name": "多人"
+        },
+        {
+          "categoryid": 20,
+          "display_name": "大型多人在线"
+        },
+        {
+          "categoryid": 49,
+          "display_name": "玩家对战"
+        },
+        {
+          "categoryid": 36,
+          "display_name": "线上玩家对战"
+        },
+        {
+          "categoryid": 47,
+          "display_name": "局域网玩家对战"
+        },
+        {
+          "categoryid": 37,
+          "display_name": "同屏/分屏玩家对战"
+        },
+        {
+          "categoryid": 9,
+          "display_name": "合作"
+        },
+        {
+          "categoryid": 38,
+          "display_name": "在线合作"
+        },
+        {
+          "categoryid": 48,
+          "display_name": "局域网合作"
+        },
+        {
+          "categoryid": 39,
+          "display_name": "同屏/分屏合作"
+        },
+        {
+          "categoryid": 24,
+          "display_name": "同屏/分屏"
+        },
+        {
+          "categoryid": 27,
+          "display_name": "跨平台多人"
+        },
+        {
+          "categoryid": 50,
+          "display_name": "额外高品质音频"
+        },
+        {
+          "categoryid": 22,
+          "display_name": "Steam 成就"
+        },
+        {
+          "categoryid": 52,
+          "display_name": "定位控制器支持"
+        },
+        {
+          "categoryid": 53,
+          "display_name": "已支持 VR"
+        },
+        {
+          "categoryid": 54,
+          "display_name": "VR 独占"
+        },
+        {
+          "categoryid": 29,
+          "display_name": "Steam 集换式卡牌"
+        },
+        {
+          "categoryid": 31,
+          "display_name": "支持 VR"
+        },
+        {
+          "categoryid": 13,
+          "display_name": "支持字幕"
+        },
+        {
+          "categoryid": 30,
+          "display_name": "Steam 创意工坊"
+        },
+        {
+          "categoryid": 51,
+          "display_name": "Steam 创意工坊"
+        },
+        {
+          "categoryid": 40,
+          "display_name": "SteamVR 收藏品"
+        },
+        {
+          "categoryid": 35,
+          "display_name": "应用内购买"
+        },
+        {
+          "categoryid": 64,
+          "display_name": "可调整文字大小"
+        },
+        {
+          "categoryid": 65,
+          "display_name": "字幕选项"
+        },
+        {
+          "categoryid": 66,
+          "display_name": "可选颜色"
+        },
+        {
+          "categoryid": 67,
+          "display_name": "视角舒适度"
+        },
+        {
+          "categoryid": 68,
+          "display_name": "自定义音量控制"
+        },
+        {
+          "categoryid": 69,
+          "display_name": "立体声"
+        },
+        {
+          "categoryid": 70,
+          "display_name": "环绕声"
+        },
+        {
+          "categoryid": 71,
+          "display_name": "朗读游戏菜单"
+        },
+        {
+          "categoryid": 72,
+          "display_name": "聊天语音转文字"
+        },
+        {
+          "categoryid": 73,
+          "display_name": "聊天文字转语音"
+        },
+        {
+          "categoryid": 74,
+          "display_name": "无需应对快速反应事件"
+        },
+        {
+          "categoryid": 75,
+          "display_name": "可以仅用键盘"
+        },
+        {
+          "categoryid": 76,
+          "display_name": "可以仅用鼠标"
+        },
+        {
+          "categoryid": 77,
+          "display_name": "可以仅用触控"
+        },
+        {
+          "categoryid": 78,
+          "display_name": "可调整难度"
+        },
+        {
+          "categoryid": 79,
+          "display_name": "随时保存"
+        },
+        {
+          "categoryid": 80,
+          "display_name": "#category_playable_at_your_own_pace"
+        },
+        {
+          "categoryid": 81,
+          "display_name": "#category_playable_without_vision"
+        },
+        {
+          "categoryid": 82,
+          "display_name": "#category_contrast_controls"
+        },
+        {
+          "categoryid": 23,
+          "display_name": "Steam 云"
+        },
+        {
+          "categoryid": 8,
+          "display_name": "已启用 Valve 反作弊保护"
+        },
+        {
+          "categoryid": 15,
+          "display_name": "统计数据"
+        },
+        {
+          "categoryid": 25,
+          "display_name": "Steam 排行榜"
+        },
+        {
+          "categoryid": 32,
+          "display_name": "Steam 回合通知"
+        },
+        {
+          "categoryid": 17,
+          "display_name": "包含关卡编辑器"
+        },
+        {
+          "categoryid": 16,
+          "display_name": "包括 Source SDK"
+        },
+        {
+          "categoryid": 14,
+          "display_name": "解说可用"
+        },
+        {
+          "categoryid": 41,
+          "display_name": "在手机上远程畅玩"
+        },
+        {
+          "categoryid": 42,
+          "display_name": "在平板上远程畅玩"
+        },
+        {
+          "categoryid": 43,
+          "display_name": "在电视上远程畅玩"
+        },
+        {
+          "categoryid": 44,
+          "display_name": "远程同乐"
+        },
+        {
+          "categoryid": 61,
+          "display_name": "可用 HDR"
+        },
+        {
+          "categoryid": 62,
+          "display_name": "家庭共享"
+        },
+        {
+          "categoryid": 63,
+          "display_name": "Steam 时间轴"
+        },
+        {
+          "categoryid": 28,
+          "display_name": "完全支持控制器"
+        },
+        {
+          "categoryid": 55,
+          "display_name": "DUALSHOCK 控制器支持"
+        },
+        {
+          "categoryid": 56,
+          "display_name": "DUALSHOCK 控制器支持"
+        },
+        {
+          "categoryid": 57,
+          "display_name": "DualSense 控制器支持"
+        },
+        {
+          "categoryid": 58,
+          "display_name": "DualSense 控制器支持"
+        },
+        {
+          "categoryid": 59,
+          "display_name": "Steam 输入 API 支持"
+        },
+        {
+          "categoryid": 60,
+          "display_name": "推荐使用手柄"
+        },
+        {
+          "categoryid": 18,
+          "display_name": "部分支持控制器"
+        }
+      ]
+    }
+  }
+}

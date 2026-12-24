@@ -1,0 +1,14 @@
+{
+  "description": "数据来源表。信封和数据块里的 sources 只能使用这里的 id；信封里每个来源的 name 和 license 必须与这里完全一致。",
+  "sources": [
+    {"id": "steam_tags", "name": "Steam 标签和分类字典", "license": "Steam 官方公开接口，匿名只读采集；数据权利归 Valve 及相关权利人，仅用于课程分析"},
+    {"id": "steam_catalog", "name": "Steam 商店目录", "license": "Steam 官方公开接口，匿名只读采集；数据权利归 Valve 及相关权利人，仅用于课程分析"},
+    {"id": "steamcharts", "name": "SteamCharts", "license": "SteamCharts 公开页面数据，未声明许可；只使用聚合结果，仅用于课程分析"},
+    {"id": "steam_review_histogram", "name": "Steam 评测直方图", "license": "Steam 商店公开数据，匿名只读采集；数据权利归 Valve 及相关权利人，仅用于课程分析"},
+    {"id": "steam_events", "name": "Steam 更新公告", "license": "Steam 商店公开数据，匿名只读采集，已删除个人字段；数据权利归 Valve 及相关权利人，仅用于课程分析"},
+    {"id": "steam_appdetails", "name": "Steam 游戏详情", "license": "Steam 商店公开数据，匿名只读采集；数据权利归 Valve 及相关权利人，仅用于课程分析"},
+    {"id": "steamspy", "name": "SteamSpy", "license": "SteamSpy 估算数据，经 Hugging Face 公开数据集 FronkonGames/steam-games-dataset（MIT 许可）获取；只使用聚合结果，仅用于课程分析"},
+    {"id": "steam_curators", "name": "Steam 鉴赏家", "license": "Steam 商店公开数据，只保存公开群组的 ID 和名称；数据权利归 Valve 及相关权利人，仅用于课程分析"},
+    {"id": "steam_morelike", "name": "Steam「更多类似」", "license": "Steam 商店公开页面，匿名只读采集；数据权利归 Valve 及相关权利人，仅用于课程分析"}
+  ]
+}

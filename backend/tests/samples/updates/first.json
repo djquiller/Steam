@@ -1,0 +1,558 @@
+{
+  "status": 200,
+  "body": {
+    "success": 1,
+    "events": [
+      {
+        "gid": "689775938650508005",
+        "event_name": "全新英雄：贝格至友",
+        "event_type": 14,
+        "rtime32_start_time": 1796854080,
+        "votes_up": 21223,
+        "votes_down": 2340,
+        "announcement_body": {
+          "posttime": 1796854132
+        }
+      },
+      {
+        "gid": "689775938650507805",
+        "event_name": "Dota 2 2026年12月8日更新",
+        "event_type": 12,
+        "rtime32_start_time": 1796687520,
+        "votes_up": 5209,
+        "votes_down": 572,
+        "announcement_body": {
+          "posttime": 1796687563
+        }
+      },
+      {
+        "gid": "689775303935921243",
+        "event_name": "暗黑狂欢回归：混乱寰宇降临",
+        "event_type": 14,
+        "rtime32_start_time": 1796257440,
+        "votes_up": 12712,
+        "votes_down": 757,
+        "announcement_body": {
+          "posttime": 1796257501
+        }
+      },
+      {
+        "gid": "689774670193362169",
+        "event_name": "7.42a 游戏性版本",
+        "event_type": 12,
+        "rtime32_start_time": 1795563540,
+        "votes_up": 21580,
+        "votes_down": 2252,
+        "announcement_body": {
+          "posttime": 1795563544
+        }
+      },
+      {
+        "gid": "689773669992367212",
+        "event_name": "7.42 游戏性更新",
+        "event_type": 14,
+        "rtime32_start_time": 1795032000,
+        "votes_up": 25173,
+        "votes_down": 3887,
+        "announcement_body": {
+          "posttime": 1795032046
+        }
+      },
+      {
+        "gid": "681888927386174386",
+        "event_name": "探索惊世奇珍",
+        "event_type": 13,
+        "rtime32_start_time": 1791332520,
+        "votes_up": 33188,
+        "votes_down": 3471,
+        "announcement_body": {
+          "posttime": 1791332561
+        }
+      },
+      {
+        "gid": "677383425371407609",
+        "event_name": "7.41f 游戏性版本",
+        "event_type": 12,
+        "rtime32_start_time": 1789497840,
+        "votes_up": 18351,
+        "votes_down": 3671,
+        "announcement_body": {
+          "posttime": 1789497865
+        }
+      },
+      {
+        "gid": "680759856779493378",
+        "event_name": "2026年国际邀请赛总冠军",
+        "event_type": 28,
+        "rtime32_start_time": 1787792820,
+        "votes_up": 35674,
+        "votes_down": 2185,
+        "announcement_body": {
+          "posttime": 1787792862
+        }
+      },
+      {
+        "gid": "680758587997293716",
+        "event_name": "国际邀请赛主赛事",
+        "event_type": 28,
+        "rtime32_start_time": 1787107560,
+        "votes_up": 12179,
+        "votes_down": 914,
+        "announcement_body": {
+          "posttime": 1787107564
+        }
+      },
+      {
+        "gid": "689765153413006763",
+        "event_name": "国际邀请赛：直播流、神秘商店等等",
+        "event_type": 28,
+        "rtime32_start_time": 1786494480,
+        "votes_up": 10172,
+        "votes_down": 738,
+        "announcement_body": {
+          "posttime": 1786494519
+        }
+      },
+      {
+        "gid": "678505520073540065",
+        "event_name": "游戏性版本7.41e和夏令涤尘",
+        "event_type": 13,
+        "rtime32_start_time": 1785455880,
+        "votes_up": 12301,
+        "votes_down": 1321,
+        "announcement_body": {
+          "posttime": 1785455895
+        }
+      },
+      {
+        "gid": "678505520073540063",
+        "event_name": "国际邀请赛：赛事预测、梦幻挑战和应援捆绑包",
+        "event_type": 13,
+        "rtime32_start_time": 1785455820,
+        "votes_up": 6947,
+        "votes_down": 509,
+        "announcement_body": {
+          "posttime": 1785455868
+        }
+      },
+      {
+        "gid": "670621050832160174",
+        "event_name": "Dota 2 2026年7月2日更新",
+        "event_type": 12,
+        "rtime32_start_time": 1782948300,
+        "votes_up": 18791,
+        "votes_down": 2549,
+        "announcement_body": {
+          "posttime": 1782948361
+        }
+      },
+      {
+        "gid": "695390213817504687",
+        "event_name": "暗黑狂欢",
+        "event_type": 14,
+        "rtime32_start_time": 1782417300,
+        "votes_up": 32176,
+        "votes_down": 2937,
+        "announcement_body": {
+          "posttime": 1782417351
+        }
+      },
+      {
+        "gid": "672870947178414450",
+        "event_name": "7.41d 游戏性版本",
+        "event_type": 12,
+        "rtime32_start_time": 1780620300,
+        "votes_up": 13422,
+        "votes_down": 2178,
+        "announcement_body": {
+          "posttime": 1780620314
+        }
+      },
+      {
+        "gid": "655981180194128451",
+        "event_name": "2026年国际邀请赛现场门票开售",
+        "event_type": 28,
+        "rtime32_start_time": 1779768540,
+        "votes_up": 10250,
+        "votes_down": 906,
+        "announcement_body": {
+          "posttime": 1779768568
+        }
+      },
+      {
+        "gid": "655981180194128453",
+        "event_name": "2026年国际邀请赛直邀和预选赛",
+        "event_type": 28,
+        "rtime32_start_time": 1779766200,
+        "votes_up": 7255,
+        "votes_down": 515,
+        "announcement_body": {
+          "posttime": 1779766203
+        }
+      },
+      {
+        "gid": "681874975890606523",
+        "event_name": "7.41c 游戏性版本",
+        "event_type": 12,
+        "rtime32_start_time": 1778105820,
+        "votes_up": 10456,
+        "votes_down": 1445,
+        "announcement_body": {
+          "posttime": 1778105875
+        }
+      },
+      {
+        "gid": "681874975890604785",
+        "event_name": "国际邀请赛战队登记",
+        "event_type": 28,
+        "rtime32_start_time": 1777932720,
+        "votes_up": 12217,
+        "votes_down": 871,
+        "announcement_body": {
+          "posttime": 1777932735
+        }
+      },
+      {
+        "gid": "540009050284231393",
+        "event_name": "7.41b 游戏性版本",
+        "event_type": 12,
+        "rtime32_start_time": 1775593440,
+        "votes_up": 11951,
+        "votes_down": 1918,
+        "announcement_body": {
+          "posttime": 1775593486
+        }
+      },
+      {
+        "gid": "540008597092828413",
+        "event_name": "Dota 2 2026年4月1日更新",
+        "event_type": 12,
+        "rtime32_start_time": 1774997520,
+        "votes_up": 8942,
+        "votes_down": 1172,
+        "announcement_body": {
+          "posttime": 1774997526
+        }
+      },
+      {
+        "gid": "540008597092827139",
+        "event_name": "7.41a 游戏性版本",
+        "event_type": 12,
+        "rtime32_start_time": 1774649700,
+        "votes_up": 7661,
+        "votes_down": 965,
+        "announcement_body": {
+          "posttime": 1774649721
+        }
+      },
+      {
+        "gid": "512986184073347348",
+        "event_name": "7.41 游戏性版本",
+        "event_type": 14,
+        "rtime32_start_time": 1774395780,
+        "votes_up": 13445,
+        "votes_down": 3074,
+        "announcement_body": {
+          "posttime": 1774395824
+        }
+      },
+      {
+        "gid": "523115482349306000",
+        "event_name": "2026年国际邀请赛",
+        "event_type": 28,
+        "rtime32_start_time": 1770854700,
+        "votes_up": 27065,
+        "votes_down": 2251,
+        "announcement_body": {
+          "posttime": 1770854734
+        }
+      },
+      {
+        "gid": "533247947228316765",
+        "event_name": "Dota 2 2026年1月31日更新",
+        "event_type": 12,
+        "rtime32_start_time": 1769814720,
+        "votes_up": 11080,
+        "votes_down": 1366,
+        "announcement_body": {
+          "posttime": 1769814739
+        }
+      },
+      {
+        "gid": "537750912402194535",
+        "event_name": "7.40c 游戏性版本",
+        "event_type": 12,
+        "rtime32_start_time": 1769041380,
+        "votes_up": 9315,
+        "votes_down": 1092,
+        "announcement_body": {
+          "posttime": 1769041258
+        }
+      },
+      {
+        "gid": "517481543704249946",
+        "event_name": "7.40b 游戏性版本",
+        "event_type": 12,
+        "rtime32_start_time": 1766531100,
+        "votes_up": 39983,
+        "votes_down": 5341,
+        "announcement_body": {
+          "posttime": 1766531102
+        }
+      },
+      {
+        "gid": "533243594419470467",
+        "event_name": "隆重推出朗戈和7.40版本",
+        "event_type": 14,
+        "rtime32_start_time": 1765843620,
+        "votes_up": 28974,
+        "votes_down": 2937,
+        "announcement_body": {
+          "posttime": 1765843654
+        }
+      },
+      {
+        "gid": "517480275699040785",
+        "event_name": "2026年国际邀请赛实况直播RFP及直播许可请求",
+        "event_type": 28,
+        "rtime32_start_time": 1765574880,
+        "votes_up": 940,
+        "votes_down": 274,
+        "announcement_body": {
+          "posttime": 1765574894
+        }
+      },
+      {
+        "gid": "555756515113304416",
+        "event_name": "Dota x Monster Hunter",
+        "event_type": 13,
+        "rtime32_start_time": 1762812360,
+        "votes_up": 31466,
+        "votes_down": 6162,
+        "announcement_body": {
+          "posttime": 1762812389
+        }
+      },
+      {
+        "gid": "530985997248233579",
+        "event_name": "Dota 2 2025年10月10日更新",
+        "event_type": 12,
+        "rtime32_start_time": 1760033880,
+        "votes_up": 16627,
+        "votes_down": 2248,
+        "announcement_body": {
+          "posttime": 1760033899
+        }
+      },
+      {
+        "gid": "530985917539680600",
+        "event_name": "典藏宝瓶投票现已开启",
+        "event_type": 13,
+        "rtime32_start_time": 1759874520,
+        "votes_up": 17012,
+        "votes_down": 1401,
+        "announcement_body": {
+          "posttime": 1759874536
+        }
+      },
+      {
+        "gid": "530984728991368730",
+        "event_name": "7.39e 游戏性版本",
+        "event_type": 12,
+        "rtime32_start_time": 1759443840,
+        "votes_up": 8145,
+        "votes_down": 1399,
+        "announcement_body": {
+          "posttime": 1759443858
+        }
+      },
+      {
+        "gid": "509591543575741517",
+        "event_name": "2025年国际邀请赛总冠军",
+        "event_type": 28,
+        "rtime32_start_time": 1758062520,
+        "votes_up": 16100,
+        "votes_down": 1381,
+        "announcement_body": {
+          "posttime": 1758062560
+        }
+      },
+      {
+        "gid": "536611691635409409",
+        "event_name": "2025年国际邀请赛已经到来",
+        "event_type": 28,
+        "rtime32_start_time": 1757406900,
+        "votes_up": 9424,
+        "votes_down": 741,
+        "announcement_body": {
+          "posttime": 1757406948
+        }
+      },
+      {
+        "gid": "536611057132634125",
+        "event_name": "国际邀请赛：直播流、神秘商店等等",
+        "event_type": 28,
+        "rtime32_start_time": 1756572120,
+        "votes_up": 8324,
+        "votes_down": 749,
+        "announcement_body": {
+          "posttime": 1756572152
+        }
+      },
+      {
+        "gid": "536611691635409378",
+        "event_name": "Dota 2 2025年8月29日更新",
+        "event_type": 12,
+        "rtime32_start_time": 1756425180,
+        "votes_up": 5694,
+        "votes_down": 671,
+        "announcement_body": {
+          "posttime": 1756425220
+        }
+      },
+      {
+        "gid": "536611069461790877",
+        "event_name": "Dota 2 2025年8月23日更新",
+        "event_type": 12,
+        "rtime32_start_time": 1755898860,
+        "votes_up": 6326,
+        "votes_down": 678,
+        "announcement_body": {
+          "posttime": 1755898883
+        }
+      },
+      {
+        "gid": "536608520511946809",
+        "event_name": "国际邀请赛：捆绑包与赛事预测",
+        "event_type": 13,
+        "rtime32_start_time": 1755645060,
+        "votes_up": 9206,
+        "votes_down": 1257,
+        "announcement_body": {
+          "posttime": 1755645078
+        }
+      },
+      {
+        "gid": "536609788663955891",
+        "event_name": "Dota 2 2025年8月9日更新",
+        "event_type": 12,
+        "rtime32_start_time": 1754610300,
+        "votes_up": 7950,
+        "votes_down": 951,
+        "announcement_body": {
+          "posttime": 1754610342
+        }
+      },
+      {
+        "gid": "536608520511946802",
+        "event_name": "奇货郎的奇货廊",
+        "event_type": 13,
+        "rtime32_start_time": 1754426760,
+        "votes_up": 18292,
+        "votes_down": 1509,
+        "announcement_body": {
+          "posttime": 1754426341
+        }
+      },
+      {
+        "gid": "536605349656920749",
+        "event_name": "7.39c 游戏性版本",
+        "event_type": 12,
+        "rtime32_start_time": 1750798800,
+        "votes_up": 14864,
+        "votes_down": 1923,
+        "announcement_body": {
+          "posttime": 1750798840
+        }
+      },
+      {
+        "gid": "536603447519085191",
+        "event_name": "7.39b 游戏性版本",
+        "event_type": 12,
+        "rtime32_start_time": 1748561760,
+        "votes_up": 16586,
+        "votes_down": 1972,
+        "announcement_body": {
+          "posttime": 1748561762
+        }
+      },
+      {
+        "gid": "591771368562885828",
+        "event_name": "Dota春华正茂",
+        "event_type": 14,
+        "rtime32_start_time": 1747951680,
+        "votes_up": 20983,
+        "votes_down": 2286,
+        "announcement_body": {
+          "posttime": 1747951683
+        }
+      },
+      {
+        "gid": "591771368562885841",
+        "event_name": "2025年Dota 2短片大赛",
+        "event_type": 26,
+        "rtime32_start_time": 1747850160,
+        "votes_up": 6157,
+        "votes_down": 505,
+        "announcement_body": {
+          "posttime": 1747850172
+        }
+      },
+      {
+        "gid": "536601544045365538",
+        "event_name": "2025年国际邀请赛 - 直邀队伍和TI之路",
+        "event_type": 28,
+        "rtime32_start_time": 1747260420,
+        "votes_up": 7226,
+        "votes_down": 508,
+        "announcement_body": {
+          "posttime": 1747260469
+        }
+      },
+      {
+        "gid": "537722458840500111",
+        "event_name": "刀塔漫谈：荆棘之巢",
+        "event_type": 28,
+        "rtime32_start_time": 1747091340,
+        "votes_up": 7734,
+        "votes_down": 693,
+        "announcement_body": {
+          "posttime": 1747091367
+        }
+      },
+      {
+        "gid": "536597286667419796",
+        "event_name": "2025年国际邀请赛——赛程与赛制",
+        "event_type": 28,
+        "rtime32_start_time": 1743540840,
+        "votes_up": 16698,
+        "votes_down": 1494,
+        "announcement_body": {
+          "posttime": 1743540889
+        }
+      },
+      {
+        "gid": "536597739399545003",
+        "event_name": "7.38c 游戏性版本",
+        "event_type": 12,
+        "rtime32_start_time": 1743110640,
+        "votes_up": 7253,
+        "votes_down": 787,
+        "announcement_body": {
+          "posttime": 1743110670
+        }
+      },
+      {
+        "gid": "537722458840499889",
+        "event_name": "Dota 2 2025年3月20日更新",
+        "event_type": 12,
+        "rtime32_start_time": 1742419980,
+        "votes_up": 7447,
+        "votes_down": 1484,
+        "announcement_body": {
+          "posttime": 1742420032
+        }
+      }
+    ]
+  }
+}

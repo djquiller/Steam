@@ -1,0 +1,261 @@
+{
+  "status": 200,
+  "body": {
+    "start": 0,
+    "pagesize": 50,
+    "total_count": 4785,
+    "items": [
+      {
+        "curator_id": 1850,
+        "name": "PC Gamer",
+        "followers": 731668
+      },
+      {
+        "curator_id": 44858017,
+        "name": "Sweet Baby Inc detected",
+        "followers": 484048
+      },
+      {
+        "curator_id": 6856269,
+        "name": "Just Good PC Games",
+        "followers": 604205
+      },
+      {
+        "curator_id": 4771848,
+        "name": "/r/pcmasterrace Group",
+        "followers": 519501
+      },
+      {
+        "curator_id": 11284407,
+        "name": "Critiquing Doge",
+        "followers": 394980
+      },
+      {
+        "curator_id": 7564110,
+        "name": "THQ Nordic Official",
+        "followers": 244506
+      },
+      {
+        "curator_id": 4973374,
+        "name": "RPGWatch",
+        "followers": 226555
+      },
+      {
+        "curator_id": 3213146,
+        "name": "Anime 1.0",
+        "followers": 215483
+      },
+      {
+        "curator_id": 3584665,
+        "name": "Supergiant Games",
+        "followers": 166654
+      },
+      {
+        "curator_id": 35411526,
+        "name": "Wholesome Games ♥",
+        "followers": 133087
+      },
+      {
+        "curator_id": 6858478,
+        "name": "Source Engine Games",
+        "followers": 152439
+      },
+      {
+        "curator_id": 7871885,
+        "name": "Original Curators Group",
+        "followers": 164666
+      },
+      {
+        "curator_id": 6859276,
+        "name": "Builders, managers & commanders",
+        "followers": 123054
+      },
+      {
+        "curator_id": 6923402,
+        "name": "Yahtzee Recommends",
+        "followers": 109034
+      },
+      {
+        "curator_id": 35387214,
+        "name": "Metacritic.",
+        "followers": 87694
+      },
+      {
+        "curator_id": 6862926,
+        "name": "Waifu Hunter",
+        "followers": 102301
+      },
+      {
+        "curator_id": 28625128,
+        "name": "Skill Up Curates...",
+        "followers": 62197
+      },
+      {
+        "curator_id": 35237015,
+        "name": "Yah or Nah",
+        "followers": 61253
+      },
+      {
+        "curator_id": 6856130,
+        "name": "Rely on Horror",
+        "followers": 80301
+      },
+      {
+        "curator_id": 11247776,
+        "name": "Co-op Cowboys",
+        "followers": 76086
+      },
+      {
+        "curator_id": 6857839,
+        "name": "Indie Game Test Drive",
+        "followers": 71380
+      },
+      {
+        "curator_id": 34044419,
+        "name": "YES / NO",
+        "followers": 54363
+      },
+      {
+        "curator_id": 5195189,
+        "name": "GrabTheGames",
+        "followers": 96666
+      },
+      {
+        "curator_id": 26095454,
+        "name": "Denuvo Watch",
+        "followers": 52502
+      },
+      {
+        "curator_id": 27826123,
+        "name": "GamingTaylor",
+        "followers": 56412
+      },
+      {
+        "curator_id": 4777282,
+        "name": "SteamDB",
+        "followers": 55696
+      },
+      {
+        "curator_id": 31857481,
+        "name": "Games at risk of removal",
+        "followers": 44178
+      },
+      {
+        "curator_id": 31748181,
+        "name": "AnimeTiddiesConnoisseur",
+        "followers": 46017
+      },
+      {
+        "curator_id": 6856743,
+        "name": "doujinsoft addicts",
+        "followers": 60457
+      },
+      {
+        "curator_id": 26964680,
+        "name": "Shitlisting Service",
+        "followers": 31482
+      },
+      {
+        "curator_id": 6866630,
+        "name": "RPG Codex (Official)",
+        "followers": 57156
+      },
+      {
+        "curator_id": 44081310,
+        "name": "Wishlisted",
+        "followers": 34806
+      },
+      {
+        "curator_id": 6864182,
+        "name": "Hella Yuri",
+        "followers": 42533
+      },
+      {
+        "curator_id": 6856591,
+        "name": "Designer Plays",
+        "followers": 49101
+      },
+      {
+        "curator_id": 45778915,
+        "name": "CharlieTweetsDetected",
+        "followers": 30717
+      },
+      {
+        "curator_id": 40039465,
+        "name": "やぶから堂",
+        "followers": 39275
+      },
+      {
+        "curator_id": 28440194,
+        "name": "reviews for men",
+        "followers": 40270
+      },
+      {
+        "curator_id": 588052,
+        "name": "Co-Optimus",
+        "followers": 48804
+      },
+      {
+        "curator_id": 6993153,
+        "name": "Original Traders Group",
+        "followers": 63223
+      },
+      {
+        "curator_id": 43198361,
+        "name": "Best FREE and UPCOMING Games",
+        "followers": 31840
+      },
+      {
+        "curator_id": 36179754,
+        "name": ":D / D:",
+        "followers": 32961
+      },
+      {
+        "curator_id": 34633003,
+        "name": "Gaming Masterpieces",
+        "followers": 32032
+      },
+      {
+        "curator_id": 3373079,
+        "name": "Bro Team Team",
+        "followers": 40660
+      },
+      {
+        "curator_id": 11997486,
+        "name": "Neko ~ Otaku Club",
+        "followers": 36111
+      },
+      {
+        "curator_id": 23741321,
+        "name": "SirAlexander's Review Club",
+        "followers": 53627
+      },
+      {
+        "curator_id": 4218320,
+        "name": "GamingOnLinux",
+        "followers": 31656
+      },
+      {
+        "curator_id": 6754604,
+        "name": "TechRaptor",
+        "followers": 34158
+      },
+      {
+        "curator_id": 6856292,
+        "name": "Newgrounds Games",
+        "followers": 33478
+      },
+      {
+        "curator_id": 6888061,
+        "name": "Niche Gamer",
+        "followers": 29697
+      },
+      {
+        "curator_id": 4095655,
+        "name": "Space Game Junkie",
+        "followers": 33563
+      }
+    ],
+    "success": true
+  }
+}

@@ -336,6 +336,23 @@ const valAxis = o => merge({
   splitLine: { lineStyle: { color: GRID, width: 1 } },
   nameTextStyle: { color: INK2, fontSize: 14 }
 }, o || {});
+// 横向类目轴的名称都显示：配合 axisLabel { interval: 0, overflow: "break" }，按实际每格宽度折行，窗口大小变化后重算。
+// 「…及以上」这类名字放不下时从「及」前断开；有名字折行时轴名下移一行，不与第二行挤在一起。
+const MEASURE = document.createElement("canvas").getContext("2d");
+function fitCategories(tab, chart, count) {
+  const axis = chart.getOption().xAxis[0];
+  const gap = axis.nameGap;
+  const fit = () => {
+    const w = Math.max(28, Math.floor(chart.getModel().getComponent("grid").coordinateSystem.getRect().width / Math.max(count, 1) - 8));
+    MEASURE.font = `14px ${FONT}`;
+    const over = v => MEASURE.measureText(String(v)).width > w;
+    const label = { width: w, formatter: v => over(v) ? String(v).replace(/(及以[上下])$/, "\n$1") : v };
+    chart.setOption({ xAxis: axis.name ? { axisLabel: label, nameGap: gap + (axis.data.some(over) ? 18 : 0) } : { axisLabel: label } });
+  };
+  fit();
+  tab.relayout.push(fit);
+}
+const SHOW_ALL = { interval: 0, overflow: "break", lineHeight: 18 };
 const logAxis = o => valAxis(merge({ type: "log", logBase: 10, axisLabel: { formatter: v => wan(v) } }, o || {}));
 // 末端标签按像素拉开：显示中的各线终点纵向相距不足 gap 时，对称推开到正好相距 gap；每次布局（含缩放窗口、切换图例）都重算。
 function ends(node, names, points, gap = 20) {
@@ -657,7 +674,7 @@ function drawConcentration(tab, d) {
     ...rise(400, 30),
     grid: grid({ top: 8, right: 72 }),
     tooltip: { formatter: p => { const x = pubs[p.dataIndex]; return box(head(x.name) + row(null, "游戏数", int(x.games))); } },
-    xAxis: valAxis({ axisLabel: { formatter: v => wan(v, 0) } }),
+    xAxis: valAxis({ splitNumber: 4, axisLabel: { formatter: v => wan(v, 0) } }),
     yAxis: catAxis({ inverse: true, data: pubs.map(x => x.name), axisLabel: { width: 232, overflow: "truncate" } }),
     series: [{
       type: "bar",
@@ -881,16 +898,17 @@ function drawDiscounts(tab, d) {
     ...rise(400, STAGGER),
     grid: grid({ top: 36, right: 24, bottom: 28 }),
     tooltip: { formatter: p => { const t = bins[p.dataIndex]; return boxTip("发售 " + t.label, t.n, t.box, v => pct(v), BLUE); } },
-    xAxis: catAxis({ data: bins.map(t => t.label), name: "发售年数", nameLocation: "middle", nameGap: 36 }),
+    xAxis: catAxis({ data: bins.map(t => t.label), name: "发售年数", nameLocation: "middle", nameGap: 36, axisLabel: SHOW_ALL }),
     yAxis: valAxis({ min: 0, max: 1, interval: 0.2, name: "折扣", nameLocation: "end", nameGap: 16, nameTextStyle: { align: "left" }, axisLabel: { formatter: v => pct(v, 0) } }),
     series: [{ type: "boxplot", boxWidth: [24, 56], itemStyle: BOX_STYLE, emphasis: { disabled: true }, data: bins.map(t => boxData(t.box)) }]
   });
+  fitCategories(tab, boxes, bins.length);
   still(boxes, 400 + STAGGER * bins.length);
   const shares = plot(tab, b.body, {
     ...rise(400, STAGGER),
     grid: grid({ top: 36, right: 32, bottom: 28 }),
     tooltip: { formatter: p => { const t = side[p.dataIndex]; return box(head("发售 " + t.label) + row(null, "正在打折", int(t.on_sale)) + row(null, "付费游戏", int(t.paid))); } },
-    xAxis: catAxis({ data: side.map(t => t.label), name: "发售年数", nameLocation: "middle", nameGap: 36 }),
+    xAxis: catAxis({ data: side.map(t => t.label), name: "发售年数", nameLocation: "middle", nameGap: 36, axisLabel: SHOW_ALL }),
     yAxis: valAxis({ min: 0, max: 1, interval: 0.2, axisLabel: { formatter: v => pct(v, 0) } }),
     series: [{
       type: "bar",
@@ -900,6 +918,7 @@ function drawDiscounts(tab, d) {
       label: { show: true, position: "top", distance: 8, color: INK, fontSize: 14, fontFamily: FONT, valueAnimation: !reduced(), formatter: p => pct(p.value) }
     }]
   });
+  fitCategories(tab, shares, side.length);
   still(shares, 400 + STAGGER * side.length);
 }
 
@@ -1015,7 +1034,7 @@ function drawCurators(tab, d) {
         return box(head(c.name) + row(null, "关注数", int(c.followers)) + row(null, "推荐游戏数", int(c.recommended)));
       }
     },
-    xAxis: catAxis({ data: tags.map(t => t.tag.name), position: "top", axisLine: { show: false }, axisLabel: { interval: 0, overflow: "break", lineHeight: 18 } }),
+    xAxis: catAxis({ data: tags.map(t => t.tag.name), position: "top", axisLine: { show: false }, axisLabel: SHOW_ALL }),
     yAxis: catAxis({ data: curators.map(c => c.name), inverse: true, axisLine: { show: false }, axisLabel: { width: 245, overflow: "truncate" } }),
     series: [{
       type: "heatmap",
@@ -1024,13 +1043,7 @@ function drawCurators(tab, d) {
       data: d.main.cells.map(c => ({ value: [ti.get(c.tagid), ci.get(c.curator_id), c.share], label: heatLabel(c.share, lo, hi, pct(c.share)) }))
     }]
   });
-  // 10 个列名都显示：按实际列宽折行，放不下一行的名字折成两行；窗口大小变化后重算列宽。
-  const fit = () => {
-    const w = heat.getModel().getComponent("grid").coordinateSystem.getRect().width / Math.max(tags.length, 1);
-    heat.setOption({ xAxis: { axisLabel: { width: Math.max(28, Math.floor(w - 8)) } } });
-  };
-  fit();
-  tab.relayout.push(fit);
+  fitCategories(tab, heat, tags.length);
   bloom(heat, 400);
   track(heat, gauge, lo, hi, p => p.value[2], v => pct(v));
   const bins = d.side.bins;
@@ -1038,7 +1051,7 @@ function drawCurators(tab, d) {
     ...rise(400, STAGGER),
     grid: grid({ top: 36, right: 32, bottom: 28 }),
     tooltip: { formatter: p => { const x = bins[p.dataIndex]; return box(head("被推荐 " + x.label) + row(null, "游戏数", int(x.games))); } },
-    xAxis: catAxis({ data: bins.map(x => x.label), name: "被推荐次数", nameLocation: "middle", nameGap: 36 }),
+    xAxis: catAxis({ data: bins.map(x => x.label), name: "被推荐次数", nameLocation: "middle", nameGap: 36, axisLabel: SHOW_ALL }),
     yAxis: logAxis({ min: 1, name: "单款评测数中位数", nameLocation: "end", nameGap: 16, nameTextStyle: { align: "left" } }),
     series: [{
       type: "bar",
@@ -1051,6 +1064,7 @@ function drawCurators(tab, d) {
       }
     }]
   });
+  fitCategories(tab, reach, bins.length);
   still(reach, 400 + STAGGER * bins.length);
 }
 
@@ -1237,6 +1251,8 @@ function searchBox(header, onPick) {
 }
 
 async function get(path) {
+  // 离线导出版把结果和接口逻辑内嵌在页面里（见 frontend/offline.js），不发请求。
+  if (window.OFFLINE_API) return window.OFFLINE_API(path);
   let r;
   try { r = await fetch("/api/v1/" + path, { headers: { Accept: "application/json" } }); }
   catch (e) { throw new Error("无法连接后端服务。"); }

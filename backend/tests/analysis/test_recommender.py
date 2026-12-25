@@ -74,27 +74,57 @@ def test_recommender_game(api):
         pytest.skip("调出的内容权重不是 1.0，推荐列表依赖 ALS，只检查了重排规则和标记")
 
 
-def test_recommender_search(api):
-    def search(query):
-        return fetch(api, "recommender-search", "/api/v1/recommender/search?q=" + query)["data"]
+def search(api, query, offset=None):
+    path = "/api/v1/recommender/search?q=" + query + ("" if offset is None else f"&offset={offset}")
+    return fetch(api, "recommender-search", path)["data"]
 
+
+def ordered(games):
+    keys = [(-g["review_count"], g["appid"]) for g in games]
+    return keys == sorted(keys)
+
+
+def test_recommender_search(api):
     # q 为空：追踪池按评测数降序的前 20 款，total 是追踪池规模。
-    empty = search("")
-    assert (empty["query"], empty["total"]) == ("", 1780)
+    empty = search(api, "")
+    assert (empty["query"], empty["offset"], empty["total"]) == ("", 0, 1780)
     assert [g["appid"] for g in empty["games"][:5]] == [3164500, 2379780, 2835570, 1363080, 3097560]
     assert empty["games"][0] == {"appid": DEFAULT, "name": "Schedule I", "primary_tag": {"tagid": 599, "name": "模拟"},
                                  "review_count": 296792}
     assert empty["games"][-1]["appid"] == 3191030
 
     # 名称包含 q，不区分大小写，按评测数降序；首尾空白去掉。
-    found = search("%20%20SIMULATOR%20")
+    found = search(api, "%20%20SIMULATOR%20")
     assert (found["query"], found["total"]) == ("SIMULATOR", 6)
     assert [g["appid"] for g in found["games"][:3]] == [3079970, 2583300, 3566070]
-    assert search("of%20the")["total"] == 29
+    assert search(api, "of%20the")["total"] == 29
     # q 全是数字时，appid 等于 q 的游戏也匹配，排第一。
-    by_id = search("2583300")
+    by_id = search(api, "2583300")
     assert (by_id["total"], by_id["games"][0]["name"]) == (1, "Simulator of Ukraine 1991")
-    assert search("不存在的游戏") == {"query": "不存在的游戏", "total": 0, "games": []}
+    assert search(api, "不存在的游戏") == {"query": "不存在的游戏", "offset": 0, "total": 0, "games": []}
+
+
+def test_recommender_search_by_tag(api):
+    # 主要标签 = 权重最高的标签，同权重取 tagid 小的。追踪池里没有名称含「射击」的游戏，
+    # 主要标签名含「射击」的有 17 款：逆弹幕射击、弹幕射击各 4 款，第一人称射击 3 款，射击、竞技场射击各 2 款，另有 2 款。
+    shooters = search(api, "射击")
+    assert shooters["total"] == 17
+    assert all("射击" in g["primary_tag"]["name"] for g in shooters["games"])
+    assert ordered(shooters["games"])
+    # 名称和主要标签合在一起匹配：名称含「模拟」的 12 款，主要标签名含「模拟」的 79 款，两者没有重叠。
+    assert search(api, "模拟")["total"] == 87
+
+
+def test_recommender_search_pages(api):
+    # 「恐怖」匹配 22 款：名称含它的 1 款，主要标签名含它的 21 款。
+    first, second = search(api, "恐怖"), search(api, "恐怖", 20)
+    assert (first["total"], len(first["games"]), second["offset"], len(second["games"])) == (22, 20, 20, 2)
+    both = first["games"] + second["games"]
+    assert len({g["appid"] for g in both}) == 22 and ordered(both)
+    assert search(api, "恐怖", 22)["games"] == []
+    # 不带 q 时能翻完整个追踪池：1,780 款，第 1,771–1,780 款是最后 10 款。
+    assert len(search(api, "", 1770)["games"]) == 10
+    assert search(api, "", 21)["games"][:19] == search(api, "", 20)["games"][1:]
 
 
 def test_recommender_game_outside_pool(api):

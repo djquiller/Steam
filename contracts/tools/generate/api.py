@@ -236,7 +236,7 @@ def data_schemas():
         conclusion=common("text"),
     )
 
-    search = obj(query={"type": "string", "maxLength": 100}, total=count,
+    search = obj(query={"type": "string", "maxLength": 100}, offset=count, total=count,
                  games=arr(obj(appid=common("id"), name=common("text"), primary_tag=nullable(tag),
                                review_count=count), most=20))
 
@@ -499,7 +499,7 @@ def pool_games(rng, count):
 
 def search_sample(rng):
     games = pool_games(rng, 20)
-    return {"query": "示例", "total": 23, "games": games}
+    return {"query": "示例", "offset": 0, "total": 23, "games": games}
 
 
 def game_sample(rng):
@@ -545,7 +545,8 @@ def bundle():
                                                "notice": NOT_READY_NOTICE, "data": None})
     for code, make in SAMPLES.items():
         files[f"samples/{code}/ok.json"] = compact(envelope(make(random.Random(f"api-{code}"))))
-    files["samples/recommender-search/empty.json"] = compact(envelope({"query": "不存在的游戏", "total": 0, "games": []}))
+    files["samples/recommender-search/empty.json"] = compact(
+        envelope({"query": "不存在的游戏", "offset": 0, "total": 0, "games": []}))
     for error, message in ERRORS.items():
         files[f"samples/error/{error}.json"] = compact({"error": error, "message": message})
     return files

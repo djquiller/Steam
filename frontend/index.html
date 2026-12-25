@@ -24,15 +24,16 @@
   --md-sys-color-secondary-container: #dce2f9;
   --md-sys-color-on-secondary-container: #4b5164;
   --md-ref-typeface-plain: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", Arial, sans-serif;
+  --app-weight-bold: 800;
   --md-sys-typescale-headline-large: 400 32px/40px var(--md-ref-typeface-plain);
   --md-sys-typescale-headline-medium: 400 28px/36px var(--md-ref-typeface-plain);
   --md-sys-typescale-title-large: 400 22px/28px var(--md-ref-typeface-plain);
-  --md-sys-typescale-title-medium: 500 16px/24px var(--md-ref-typeface-plain);
-  --md-sys-typescale-title-small: 500 14px/20px var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-medium: 400 16px/24px var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-small: 400 14px/20px var(--md-ref-typeface-plain);
   --md-sys-typescale-body-large: 400 16px/24px var(--md-ref-typeface-plain);
   --md-sys-typescale-body-medium: 400 14px/20px var(--md-ref-typeface-plain);
-  --md-sys-typescale-label-large: 500 14px/20px var(--md-ref-typeface-plain);
-  --md-sys-typescale-label-medium: 500 12px/16px var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-large: 400 14px/20px var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-medium: 400 12px/16px var(--md-ref-typeface-plain);
   --md-sys-shape-corner-large: 16px;
   --md-sys-shape-corner-extra-large: 28px;
   --md-sys-shape-corner-full: 9999px;
@@ -43,6 +44,16 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
+* { scrollbar-width: thin; scrollbar-color: var(--md-sys-color-outline-variant) transparent; }
+@supports selector(::-webkit-scrollbar) {
+  * { scrollbar-width: auto; scrollbar-color: auto; }
+  ::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-track { margin: 8px 0; }
+  ::-webkit-scrollbar-button { width: 0; height: 0; display: none; }
+  ::-webkit-scrollbar-thumb { border: 4px solid transparent; border-radius: 999px; background: var(--md-sys-color-outline-variant) padding-box; }
+  ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: var(--md-sys-color-outline); }
+}
 body {
   font: var(--md-sys-typescale-body-large);
   letter-spacing: 0.5px;
@@ -63,9 +74,14 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
   min-width: 1280px;
   padding: 24px 32px 32px 0;
 }
-.brand { grid-area: brand; display: flex; align-items: center; min-height: 96px; padding: 0 28px 0 36px; color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-title-large); white-space: nowrap; }
-.rail { grid-area: nav; display: flex; flex-direction: column; align-items: flex-start; max-width: 360px; padding-top: 24px; }
+.brand { grid-area: brand; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 0 20px; color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-title-medium); line-height: 20px; font-weight: var(--app-weight-bold); letter-spacing: 0.15px; white-space: nowrap; }
+.brand span span { display: block; }
+.brand::before { content: ""; flex: 0 0 60px; height: 60px; background: var(--md-sys-color-primary); -webkit-mask: var(--steam-logo) center / contain no-repeat; mask: var(--steam-logo) center / contain no-repeat; }
+:root { --steam-logo: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAA+wSURBVHhe7Z0F8D9FGcYfuwO7EbsDOxA7QEVFkNERFRVbwGLQUbEQBQNBsFAUwUSwMBHsAjGwRWwRuzvmA/eb+fr+3/ve7t1e7e0z8wzD/C/29nu/2933fd5npYKCgoKCgoKCgqXj3JIuLOnSkjaXtMUKryTpkpIuKOmc9sSC5eCKkm4naWdJz5H0JknHSfqypNMknS7p95L+LumfK/yrpN9K+pmkUyV9VtK7JR0saU9JO0jaUtLF7Q0L5ovNJN1G0h6S3iLpFEl/kfTfHvlrSZ+X9GpJD5d0PUlntw0rmC74wZ4o6VhJZzg/8Bj8RvWlup+kS9kGF4yP60t6tqSTnB9vavyNpLdL2lHSRe2DFAwHOv9hko6X9B/nh5oDf14Ndbe1D1fQH64laX9JP3V+kDnzU5J2kXQB+8AFaXDzaiLM6sh2fk5khcekn3BCQQLcQNIRTkfnzh9K2l3SeW2HFIThcpIOlPQPp3OXxG9K2sl2TkE9iJnwCf+l05lL5keqYbxgDW5VBeFs5xWexX9L2q9MtDfFuSQ9r+og22mFm5KI+la2E5cKJsnlqxNPYl/Psp25NOwq6c9O5xSGk7nRFWzH5g7kEOSGbGcUtiNB1bvYTs4VLM9PcDqhsBsZ0p5gOzs3kCn/nvPwhen4QtvpueCOlVbGPnBher5B0tnsDzBn3GsBOayp8RhJ57E/xByBiOpfzgMW9s8PzT2Xtm0JDo7OD1SB2tkB4TpCdPtAhcPzKPvjTB03kvQ750EKx+Pr7I80VVA28xPnAQrH5+RTH0zYvuQ0fOlkHoj++QuS3ivpzZIOrWrS3lPVmPFHN4T2CTH/ZHG40+ClkoDpayQ9qNJxU9G6DueXdNWqQPGgKuNur5mC1MWRwJ4cqMWyjV0a+dK8TdLdE8RgENZtXQUFUy9GvjM1zfVNS6znzOGIxUMfuGaVfE4ZEqE2bRI4X6XbtQ1cCtEy8aUYAkhaP+m0oS0fYW8wBl7pNGwp3FfSOWyH9AxyXM902tKGf5R0ZXuDIXFXp1FLIHOSsSsltqncQmzbYvlhe+GhwKrh+06DcieKgqnokW9chQdsG2NJifjg2MdpSO4kun4T2xEtQG6KuSOGVl2BxgpPI9vWGFJCNaiv0dUWKM9gBXRn2xGBwD3k8VUAkUk3MaIfVV/wL0p6h6SnSLqZPTEQTK7/5rQ5hofYi/YJknO2AbmTFyAGfGEwmMI0IcY95MRKmnoRe8EGPNi5Vgz5A7muvWgfwIrE3jx3xsZM7psgtEFtPDZ8MXitc50YklbpHR93bpwzmR9cwnZCDcgFdv0RLXl5Q42oSJcwNNprxJDq4N5wJ+eGufPRthNqgIMrw5U9f4MkS98q6UmStqtCIPeU9JhKavEt55wNfiUiXkN4wZ4fQ+rMesPSynH4UUMChXwhTnbOh0ya+VEvZE8yoFaOP1CGEXsNiG8QJVEhYB5lz49hL1+hWzs3yp0PtZ1Qgw865yLN2M0eGAh05F5853OBS3/Ot+fG8Gh7wRR4p3OjnIkfNCupJjzDOfdXCfJjV5H0VefaL7UHOuBrxhfLnhtKEuNXtxftAsbfIcROU+IBthMcXMPpF0zKUwQbAZbA33bahvqhCS9wzovhi+0FuwBHd3uD3IlBeRNYIdnz7m8P6ggizVYPFJK/4iW2bYshX2DSVZ1B2L3L53COZMXUJAjjE281UEfagxJhL6eNTdojhrGuucokfwxLXLq/y3aCg73NOaR2mLf0AeJLPzb3e4k9yAGutvbZYvg+e8E2IEZhL5w7mRg3gRzW6jkhL10X2BeW7ROa9uB4qvNsMWToDA0duGAVwlhoL5w7t7cdYUCn2nlJ3/qgG5qcGrkrktrrcG/n2WLZSbVI9tlecAm8he0IA5xGVo9nOygqKvoE8R+bpsC0Yh26TqQhW1q1xsucC+ZO/rIRsa/DQ8w5TLpDYkZdYfOQpEHWgZfaTvRjyeYwobm4/wPa2685F1wCqeNaB3641ePJvA/hx4NuaPW+aKPXgZ0XiUvZ54vlPeyFQ+AtU5fAkOw7Op/Vc8iZDfECUXO2el+skdcBlWEKU69WQUW0KPZCSyCVoU2gPHj1HPJWQ5h/kylfve+T7QEGl5X0J+cZY0npdTTYx8peKHdSmh0CK6pLnjty4AUGH2APMmAoTlGMSPkPcpUo2DhH7mSFEyojvYzjb00NfJ8gpWFfhqYa9zs4z9mWrDyDwdiZYvI1J8b6LFt3/U7L3QDYYsIfBEg7HuU8Z1sihAvGLZ0L5MyX2w4IgI0Mk8poCuy1BakMGwN6lT3IQcppyGH24uuAkMpeIFeSEmhKnHogVmSHFCSrfYB96W27Efg1IWUYBjFbMDCrthfIkbwAXfbg8kR2Iau4GDD3sXvdE1BsAi94yjBMlLzD07nkSLYK74LrOD8SK5YQwVcICAR6grIQzfLTnPO6kHRNsNqAdb+9QG5kEtyUzQ4BwTx7bSStt7cHRoI0hDcE4YYSAk8O25UhIrszO/W7zsk5kTLgpnRFKOivTzj34C+2rageIdcvnGviPxliHN5XEjxIYMbSMHcJB3Z8KYF2mcm4vQ9k8knAr8lSjn6nVgwRl70GZBW2uT2pBh9zzk/BpuTtmSCng5wBg8gUeZSpEfv/PsCmb+uGDfb0Ym6JiQKlz3er5BjU3LNEXvfVx4wBAX8ISHza81OxKXm7CYi48hmuK5qbG7Fn6XN3v82cjHlXvr/KaYUA/XrXmvx1DJHR1oLPK9lgu6ScE/tON2yAOBrmCPb+MWQaETRkrOBFznVSksBkZ7A6IAo7t43jYh02uoKv0dNbfBEYytBkN0lKLLAWttdKTZxokwEFHrIGynpj/G/GIHKLQR24VsCwwpL+uZVLPZNt5kO0if/ygh1bFQKSjwtZZVkwPyJ0YJ87NXvL91GjhPzVq+eeAnHBmBLQDmG2gB1LVyHa5QccDVjd9Qo+24+U9Gnn5mNxUOu2gcF0InaI7MLjbAP6BKKr148sC8HSPzh/MzMQFWYItM/cJ9m8bnCw/RMFbl5Yvm/yEucITK+6mmq2Yd/Fk2uBURNzERphHS36YI7bX5N+of/ssw7FN9oGjQWkBs+XdJrTyBQkZ4SGOBeQKiFpm0Ig34VthHe9gtXIAyV91GlsKCnqYwMSIsBsjcS8Cw1NDsCJnuivl1gdgyGeAaMBDQ1ShTOchq+SmNPxkvaoROVDlNMMBYKHuKEQqP2M8+xjk3q4yYPykcc5VSHMm0jwNvnizAHUrJOYZBjnmTDWPGkGyWui3bMCZSkMTThyNZWwzAVUN8x1mwi2bCgYCYQzSGXYH2UuZGspAsVZAbkJ1Qlkv8lE4xKPIRYrll0kbRno89w36mx750TMzrMCUlLSJk3qSZKX7Jfepw6oDiScX+G0aY4cWs0wGPis8gXydMmrxOeGSoWhwNZNxKNsO+bKSS/hU4HhjGGMl8V2wAZxuIg2CojEnCfKdWzlETRXIAHlR6zTKJPBDhWox4Bhsm6vizkTP0hkI4sD8ySGN2+edErABigxQCg/94lyHYlRLRp8GbytmPBR7goUhLlMlOvYOgcWq8udMtAFeUI3rHDbgvQLf532mrlxW/vgoaAqgLwTcYwmL5o5AH9nqx1mntSmxDnHibLHTgFEJJMbF8JIkqVc6M55UwWxI9tJMbsxM5nMcaJcR6LnnWA/+2hS2L6aPNUcQZUE7l6rz3SoPagG9xlBRjo2ieh3AnXk9qIb/IKkxw4QV0kNbGtXnwMLlXUpjyVMlD3iA0m6qBNYwTTpb9HwHJTQF6dvbGPaz1yGZKcHnimniHIMk20DHjPmU/pBCfGUhV7XduzpSD2sgok1X98lTJTryOIpCRDD24s3kXkGgqlQV4khwdfG7rZD7f8qSISyArHPtRQiFW5TJeuCJbw1uQ4lw99R1bDRZrncB3BTtdZ09gUibkQn2udZCim1Tgp8bexNYknMBXv+TpuYJYBnwI12aBXU0i/1C8QfffJc4cUSdig+PVRPjFX4Z7fqpj02WJZqm4A5MqkLxyr2dW7WlcSZcDsdEjZLf4I9oHIPs21dAql66a0sigK3Pmrdu9rtxsDbBnJ3e5CkfZzjlkDmq72ij471jLOZcKfeBZDQgrVCwdcZP2aLJSRJLfn6sDdrr2D7w6biv1hS82VNrIkMsxLY3/m3tuCvy94bMb4Fn/Cpm2b1QVJUg2BdeqMtiRlZUEPPvxGzQbtjl9qhYC+MI5x74mPo2e8uNW2RfOVVBxKSX3ca0YVsNelt7krt/OpxpBWwxmU+FgL2ubJVrhv0EsLkfv7gHJs7qVwZFH24odfZyPJw9lh0PQdXLwjJXNw4sItjnkP0m52V8YS2521wV3uTCojy7bG5E2PPZFHnGBzpNKYLiQ7XJWRxPLXHb5D4FJ2AWB79M9sM2GM2SJAMnbQHzDDt8UvgaDXvSF5TT6h5CTCf9EA65FTnnFCeuGZ7JyLPXb2d50gscUbF9k6junKdjIB9TYkbeZUWdeSlZN5UZzrFJLupMDFHxuwT2ytIS9jGdSVLynXJV1IPTLCZs7B1EyU1xHRIS6AEoAoD62E+z+v03MSa8Gm2918C265qk4OJK46otoFdiYm5F+TzQI0XKygm1KETwitN1MhpCJKWmhQwfrIamxRERtLHXwpiqZhhMCcyXHc1OO8FLJ1tY1ORYTLFJnG4g6XeUWdOZKgfW06zFvs5jU5FluBIDdhTIiZPxvBGEnXJLw4kZRS0beXYONppfGqy5CY9gUBtu0rTzBcKEkuiBIfYETsrL1lZuMqd7A81VfB1sPVkheOSStpZAQUjDhj2QQqHJ1tNzRKUAQ+5m0zhpkQOM2tQmFheonFYl5yeHXAMW2p151hMXpYzNkg9IF21D1qYnnvazs8FJC1RFtoHLkxD4jwEc7NHH+VBSydpGfRMiwGZ9LH3v8qFxNy2sB28BLCBSp1euTCMB1Ya9cWCedEBTscUrifpGcR8BRVwAm3rALI0Hh6hk1oU0CVTaWE7rPAsogffwXZawabYqtoH1XbgUolLGr6Ok9Avzwk4hC59WCNuVnYK7ADEYGh+qCCwnZsz8Wdm96GCRKDsebfME7MYOhxTU3JdkAiU6KCsY98v+wPMladXiwf2iS8YEAjk0WB3qVYdi5Rxsxs1uSvEdwUjgjowyp7Zg91uYzAlspqi4HGvyqu6YILAnndrSXtX3oepjEHbkoJLqmwfUW1eUzAz4COEBQx/9ZT1sItzH0lcpBSsFNkei/wUDiDk+hadp8oRVGRSWEcZ0I6S9qiCdIdVpg68ACR4T67cXDHSgvw/ww+eQ5QKHVJ95XauvniYl8fUqhUUFBQUFBQUFMwU/wPPPbPSLZmEWgAAAABJRU5ErkJggg=="); }
+.rail { grid-area: nav; position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 8px; max-width: 360px; }
+.pill { position: absolute; top: 0; left: 0; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-primary); pointer-events: none; }
 .tab {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -80,26 +96,30 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
   letter-spacing: 0.1px;
   white-space: nowrap;
   cursor: pointer;
+  transition: color 150ms;
 }
+@media (prefers-reduced-motion: reduce) { .tab { transition: none; } }
 .tab .ind { display: flex; align-items: center; justify-content: center; border-radius: var(--md-sys-shape-corner-full); }
 .tab svg { flex: 0 0 24px; width: 24px; height: 24px; fill: currentColor; }
 .tab .on, .tab[aria-selected="true"] .off { display: none; }
 .tab[aria-selected="true"] .on { display: inline; }
 .tab:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent); }
-.tab[aria-selected="true"] { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
-.tab[aria-selected="true"]:hover { background: color-mix(in srgb, var(--md-sys-color-on-primary) var(--md-sys-state-hover), var(--md-sys-color-primary)); }
+.tab[aria-selected="true"] { color: var(--md-sys-color-on-primary); }
+.tab[aria-selected="true"]:hover { background: color-mix(in srgb, var(--md-sys-color-on-primary) var(--md-sys-state-hover), transparent); }
 .tab:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
 @media (max-width: 1599px) {
-  .app { grid-template-columns: 96px max-content minmax(0, 1fr); grid-template-areas: "nav brand kpis" "nav main main"; }
-  .brand { padding: 0 20px 0 0; }
-  .rail { grid-row: 1 / 3; align-items: stretch; gap: 4px; width: 96px; padding-top: 20px; }
+  .app { grid-template-columns: 96px minmax(0, 1fr); }
+  /* 收起式只有 96px 宽：图标在上，两行项目名缩小后放在下面。 */
+  .brand { flex-direction: column; justify-content: center; gap: 6px; padding: 0; font: var(--md-sys-typescale-label-medium); line-height: 16px; font-weight: var(--app-weight-bold); letter-spacing: 0; text-align: center; }
+  .brand::before { flex: 0 0 40px; width: 40px; height: 40px; }
+  .rail { align-items: stretch; gap: 4px; width: 96px; }
   .tab { flex-direction: column; justify-content: center; gap: 4px; height: auto; min-height: 64px; margin: 0; padding: 0; border-radius: 0; font: var(--md-sys-typescale-label-medium); letter-spacing: 0.5px; }
   .tab .ind { width: 56px; height: 32px; }
   .tab:hover, .tab[aria-selected="true"], .tab[aria-selected="true"]:hover { background: transparent; }
   .tab[aria-selected="true"] { color: var(--md-sys-color-on-surface); }
   .tab:hover .ind { background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--md-sys-state-hover), transparent); }
-  .tab[aria-selected="true"] .ind { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
-  .tab[aria-selected="true"]:hover .ind { background: color-mix(in srgb, var(--md-sys-color-on-primary) var(--md-sys-state-hover), var(--md-sys-color-primary)); }
+  .tab[aria-selected="true"] .ind { color: var(--md-sys-color-on-primary); }
+  .tab[aria-selected="true"]:hover .ind { background: color-mix(in srgb, var(--md-sys-color-on-primary) var(--md-sys-state-hover), transparent); }
   .tab:focus-visible { outline: 0; }
   .tab:focus-visible .ind { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
 }
@@ -112,16 +132,15 @@ button, input { font: inherit; color: inherit; letter-spacing: inherit; }
   color: var(--md-sys-color-on-primary-container);
 }
 .kpi dt { font: var(--md-sys-typescale-label-large); letter-spacing: 0.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kpi dd { margin-top: 4px; font: var(--md-sys-typescale-headline-large); letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kpi dd { margin-top: 4px; font: var(--md-sys-typescale-headline-large); font-weight: 600; letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .kpi dd small { margin-left: 4px; font: var(--md-sys-typescale-title-medium); letter-spacing: 0.15px; }
 main { grid-area: main; position: relative; min-height: 0; }
 .panel { display: grid; gap: 16px; height: 100%; }
 .panel[hidden] { display: none; }
 .panel.one { grid-template-columns: minmax(0, 1fr); }
 .panel.two { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-.panel.rec { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); }
+.panel.rec { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
 .panel.rec .graph { grid-row: 1 / 3; }
-@media (max-height: 999px) { .panel.rec { grid-template-rows: minmax(0, 2.2fr) minmax(0, 1fr); } }
 .card {
   display: flex;
   flex-direction: column;
@@ -132,19 +151,36 @@ main { grid-area: main; position: relative; min-height: 0; }
   background: var(--md-sys-color-surface-container-lowest);
 }
 .card header { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; margin-bottom: 12px; }
-.card h2 { font: var(--md-sys-typescale-title-large); letter-spacing: 0; white-space: nowrap; }
+.card h2 { font: var(--md-sys-typescale-title-large); font-weight: var(--app-weight-bold); letter-spacing: 0; white-space: nowrap; }
 .chart { position: relative; flex: 1; min-height: 0; letter-spacing: 0; }
 .state { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--md-sys-color-on-surface-variant); }
 .scale { display: flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-label-medium); letter-spacing: 0.5px; color: var(--md-sys-color-on-surface-variant); white-space: nowrap; }
 .scale span { margin-right: 4px; }
-.scale i { width: 140px; height: 8px; border-radius: var(--md-sys-shape-corner-full); }
+.scale i { position: relative; width: 140px; height: 8px; border-radius: var(--md-sys-shape-corner-full); }
+.scale b { position: absolute; top: -4px; left: 0; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--md-sys-color-on-surface); box-shadow: 0 0 0 2px var(--md-sys-color-surface-container-lowest); opacity: 0; pointer-events: none; transition: left 200ms cubic-bezier(0.05, 0.7, 0.1, 1), opacity 150ms linear; }
+.scale b.on { opacity: 1; }
+.scale output { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 2px 8px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-on-surface); color: var(--md-sys-color-surface-container-lowest); font: var(--md-sys-typescale-label-medium); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .scale b { transition: none; } }
 .scale em { font-style: normal; font-variant-numeric: tabular-nums; }
-.tt { min-width: 176px; }
-.tt-h { margin-bottom: 4px; font: var(--md-sys-typescale-title-small); letter-spacing: 0.1px; color: var(--md-sys-color-on-surface-variant); white-space: nowrap; }
+.tt { min-width: 176px; padding: 12px 16px; border-radius: 12px; background: var(--md-sys-color-surface-container); box-shadow: var(--md-sys-elevation-level2); }
+.tt-h { margin-bottom: 4px; font: var(--md-sys-typescale-title-small); font-weight: var(--app-weight-bold); letter-spacing: 0.1px; color: var(--md-sys-color-on-surface-variant); white-space: nowrap; }
 .tt-r { display: flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-body-medium); letter-spacing: 0.25px; color: var(--md-sys-color-on-surface-variant); white-space: nowrap; }
-.tt-r i { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; }
-.tt-r b { margin-left: auto; padding-left: 24px; font-weight: 500; color: var(--md-sys-color-on-surface); font-variant-numeric: tabular-nums; }
+.tt i { flex: 0 0 8px; box-sizing: border-box; width: 8px; height: 8px; border-radius: 50%; }
+.tt i.ring { border: 2px solid; background: none; }
+.tt-g { display: grid; grid-template-columns: auto auto auto; column-gap: 24px; row-gap: 2px; align-items: center; font: var(--md-sys-typescale-body-medium); letter-spacing: 0.25px; color: var(--md-sys-color-on-surface-variant); white-space: nowrap; }
+.tt-g em { font: var(--md-sys-typescale-label-medium); font-style: normal; text-align: right; }
+.tt-g span { display: flex; align-items: center; gap: 8px; }
+.tt-g b { font-weight: 400; text-align: right; color: var(--md-sys-color-on-surface); font-variant-numeric: tabular-nums; }
+.tt-r b { margin-left: auto; padding-left: 24px; font-weight: 400; color: var(--md-sys-color-on-surface); font-variant-numeric: tabular-nums; }
 .search { position: relative; width: 360px; }
+.info { position: relative; margin-right: -8px; }
+.info button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--md-sys-color-on-surface-variant); cursor: help; }
+.info button:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface-variant) var(--md-sys-state-hover), transparent); }
+.info button:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+.info svg { width: 24px; height: 24px; fill: currentColor; }
+.info .tt { position: absolute; z-index: 20; top: 44px; right: 0; visibility: hidden; opacity: 0; transition: opacity 150ms, visibility 150ms; pointer-events: none; }
+.info:hover .tt, .info:focus-within .tt { visibility: visible; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .info .tt { transition: none; } }
 .search svg { position: absolute; left: 16px; top: 16px; width: 24px; height: 24px; fill: var(--md-sys-color-on-surface); pointer-events: none; }
 .search input {
   width: 100%;
@@ -192,6 +228,7 @@ th {
   color: var(--md-sys-color-on-surface-variant);
   text-align: left;
 }
+.list th { position: sticky; top: 0; z-index: 1; border-bottom: 0; background: var(--md-sys-color-surface-container-lowest); box-shadow: inset 0 -1px var(--md-sys-color-outline-variant); }
 td { height: 36px; padding: 0 12px; border-bottom: 1px solid var(--md-sys-color-surface-container-highest); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 tbody tr:last-child td { border-bottom: 0; }
 th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -202,8 +239,8 @@ td.rank, td.sub { color: var(--md-sys-color-on-surface-variant); }
 </head>
 <body>
 <div class="app">
-  <h1 class="brand">Steam 游戏市场分析</h1>
-  <nav class="rail" id="tabs" role="tablist" aria-orientation="vertical"></nav>
+  <h1 class="brand"><span><span>Steam 游戏市场</span> <span>多源数据分析</span></span></h1>
+  <nav class="rail" id="tabs" role="tablist" aria-orientation="vertical"><span class="pill" aria-hidden="true"></span></nav>
   <header class="kpis" id="kpis"></header>
   <main id="stage"></main>
 </div>
@@ -273,35 +310,53 @@ const TIP = {
   transitionDuration: 0,
   showDelay: 0,
   hideDelay: 0,
-  backgroundColor: role("surface-container"),
+  backgroundColor: "transparent",
   borderWidth: 0,
-  padding: [12, 16],
+  padding: 0,
   textStyle: { color: INK2, fontFamily: FONT, fontSize: 14 },
   axisPointer: { animation: false, lineStyle: { color: HAIR, width: 1 }, shadowStyle: { color: "rgba(48,50,59,0.08)" } },
-  extraCssText: "border-radius:12px;box-shadow:var(--md-sys-elevation-level2);"
+  extraCssText: "box-shadow:none;"
 };
 const BASE = { animation: false, textStyle: { fontFamily: FONT, color: INK2 }, tooltip: TIP };
-const legend = o => merge({ top: 0, left: 0, icon: "circle", itemWidth: 14, itemHeight: 14, itemGap: 28, textStyle: { color: INK, fontSize: 14, fontWeight: 500, fontFamily: FONT } }, o || {});
+const legend = o => merge({ top: 0, left: 0, icon: "circle", itemWidth: 14, itemHeight: 14, itemGap: 28, textStyle: { color: INK, fontSize: 14, fontWeight: 400, fontFamily: FONT } }, o || {});
 const grid = o => merge({ left: 4, right: 16, top: 16, bottom: 4, containLabel: true }, o || {});
 const catAxis = o => merge({
   type: "category",
   axisLine: { lineStyle: { color: INK3 } },
   axisTick: { show: false },
-  axisLabel: { color: INK, fontSize: 12, margin: 12 },
+  axisLabel: { color: INK, fontSize: 14, margin: 12 },
   splitLine: { show: false },
-  nameTextStyle: { color: INK2, fontSize: 12 }
+  nameTextStyle: { color: INK2, fontSize: 14 }
 }, o || {});
 const valAxis = o => merge({
   type: "value",
   axisLine: { show: false },
   axisTick: { show: false },
-  axisLabel: { color: INK, fontSize: 12, margin: 12, hideOverlap: true },
+  axisLabel: { color: INK, fontSize: 14, margin: 12, hideOverlap: true },
   splitLine: { lineStyle: { color: GRID, width: 1 } },
-  nameTextStyle: { color: INK2, fontSize: 12 }
+  nameTextStyle: { color: INK2, fontSize: 14 }
 }, o || {});
 const logAxis = o => valAxis(merge({ type: "log", logBase: 10, axisLabel: { formatter: v => wan(v) } }, o || {}));
-const apart = (values, i) => values.length < 2 ? 0 : values.some(v => v > values[i]) ? 4 : -4;
-const markRef = data => ({ silent: true, symbol: "none", lineStyle: { color: INK3, width: 1.5, type: [6, 4] }, label: { color: INK2, fontSize: 12, fontFamily: FONT }, data });
+// 末端标签按像素拉开：显示中的各线终点纵向相距不足 gap 时，对称推开到正好相距 gap；每次布局（含缩放窗口、切换图例）都重算。
+function ends(node, names, points, gap = 20) {
+  return params => {
+    const chart = echarts.getInstanceByDom(node);
+    if (!chart) return;
+    const legend = chart.getModel().getComponent("legend");
+    const ys = points.map((p, i) => p && (!legend || legend.isSelected(names[i])) ? chart.convertToPixel({ seriesIndex: i }, p)[1] : NaN);
+    const order = ys.map((_, i) => i).filter(i => Number.isFinite(ys[i])).sort((m, n) => ys[m] - ys[n] || m - n);
+    const pos = ys.slice();
+    for (let round = 0; round < 20; round++) {
+      for (let k = 1; k < order.length; k++) {
+        const short = gap - (pos[order[k]] - pos[order[k - 1]]);
+        if (short > 0.01) { pos[order[k - 1]] -= short / 2; pos[order[k]] += short / 2; }
+      }
+    }
+    const i = params.seriesIndex;
+    return Number.isFinite(ys[i]) ? { dy: pos[i] - ys[i] } : undefined;
+  };
+}
+const markRef = data => ({ silent: true, symbol: "none", lineStyle: { color: INK3, width: 1.5, type: [6, 4] }, label: { color: INK2, fontSize: 14, fontFamily: FONT }, data });
 
 function cards(tab, titles, layout) {
   tab.panel.className = "panel " + layout;
@@ -318,50 +373,158 @@ function cards(tab, titles, layout) {
   });
 }
 
-function placeLabels(chart, points, names, size, guides) {
+function placeLabels(chart, points, names, size, guides, font) {
   const g = chart.getModel().getComponent("grid", 0).coordinateSystem.getRect();
   const ctx = placeLabels.ctx || (placeLabels.ctx = document.createElement("canvas").getContext("2d"));
-  ctx.font = `12px ${FONT}`;
-  const H = 16, R = size / 2 + 5;
+  ctx.font = `${font}px ${FONT}`;
+  const H = font + 4, gap = size / 2 + 4;
   const px = points.map(v => chart.convertToPixel({ seriesIndex: 0 }, v));
-  const taken = px.map(([x, y]) => ({ x: x - size / 2, y: y - size / 2, w: size, h: size }));
-  for (const [gx, gy] of guides || []) {
+  const dots = px.map(([x, y]) => ({ x: x - size / 2 - 1, y: y - size / 2 - 1, w: size + 2, h: size + 2 }));
+  const lines = (guides || []).map(([gx, gy]) => {
     const [x, y] = chart.convertToPixel({ seriesIndex: 0 }, [gx == null ? points[0][0] : gx, gy == null ? points[0][1] : gy]);
-    taken.push(gx == null ? { x: g.x, y: y - 1, w: g.width, h: 2 } : { x: x - 1, y: g.y, w: 2, h: g.height });
-  }
-  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-  const dirs = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [1, 1], [-1, -1], [-1, 1]];
-  return px.map(([x, y], i) => {
-    const w = ctx.measureText(names[i]).width;
-    for (const dist of [R, R + 16, R + 32, R + 48]) {
-      for (const [dx, dy] of dirs) {
-        const n = Math.hypot(dx, dy), ax = x + dx / n * dist, ay = y + dy / n * dist;
-        const left = dx > 0 ? ax : dx < 0 ? ax - w : ax - w / 2;
-        const top = dy > 0 ? ay : dy < 0 ? ay - H : ay - H / 2;
-        const rect = { x: left - 3, y: top - 1, w: w + 6, h: H + 2 };
-        if (rect.x < g.x || rect.y < g.y || rect.x + rect.w > g.x + g.width || rect.y + rect.h > g.y + g.height) continue;
-        if (taken.some(t => hit(t, rect))) continue;
-        taken.push(rect);
-        const edge = [x + dx / n * (size / 2 + 2), y + dy / n * (size / 2 + 2)];
-        return { x: left, y: top + H / 2, line: dist > R ? [edge, [ax, ay], [ax, ay]] : null };
-      }
-    }
-    return null;
+    return gx == null ? { x: g.x, y: y - 1, w: g.width, h: 2 } : { x: x - 1, y: g.y, w: 2, h: g.height };
   });
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const widths = names.map(n => ctx.measureText(n).width + 4);
+  const options = px.map(([x, y], i) => {
+    const w = widths[i], c = [];
+    for (const k of [0, 6, 12, 20]) {
+      const e = gap + k, d = e * 0.75, n = [];
+      for (const dy of [0, -H / 2, H / 2]) n.push([x + e, y - H / 2 + dy], [x - e - w, y - H / 2 + dy]);
+      for (const dx of [-w / 2, -6, 6 - w]) n.push([x + dx, y - e - H], [x + dx, y + e]);
+      n.push([x + d, y - d - H], [x + d, y + d], [x - d - w, y - d - H], [x - d - w, y + d]);
+      c.push(...n.map(q => [...q, k * 10]));
+    }
+    const far = (r, [u, v]) => Math.hypot(Math.max(r.x - u, 0, u - r.x - r.w), Math.max(r.y - v, 0, v - r.y - r.h));
+    return c.map(([l, t, extra], rank) => ({ x: l, y: t, w, h: H, rank: rank % 16 + extra }))
+      .filter(r => r.x >= g.x && r.y >= g.y && r.x + r.w <= g.x + g.width && r.y + r.h <= g.y + g.height)
+      .map(r => { const own = far(r, px[i]); r.rank += px.some((q, j) => j !== i && far(r, q) < own + 8) ? 600 : 0; return r; });
+  });
+  const crowd = px.map(([x, y]) => px.filter(([u, v]) => Math.hypot(u - x, v - y) < 120).length);
+  const orders = [px.map((_, i) => i).sort((a, b) => crowd[b] - crowd[a])];
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 60; k++) orders.push(orders[0].map(i => [i, crowd[i] + rand() * 4]).sort((a, b) => b[1] - a[1]).map(x => x[0]));
+  let best = null;
+  for (const order of orders) {
+    const placed = [], spots = new Array(px.length).fill(null);
+    let cost = 0;
+    for (const i of order) {
+      const others = dots.filter((_, j) => j !== i);
+      let pick = null, pickCost = Infinity;
+      for (const r of options[i]) {
+        if (others.some(t => hit(t, r))) continue;
+        const c = r.rank + (placed.some(t => hit(t, r)) ? 1000 : 0) + (lines.some(t => hit(t, r)) ? 4 : 0);
+        if (c < pickCost) { pick = r; pickCost = c; }
+      }
+      if (!pick) { cost += 5000; continue; }
+      cost += pickCost;
+      placed.push(pick);
+      spots[i] = { x: pick.x + 2, y: pick.y + H / 2 };
+    }
+    if (!best || cost < best.cost) best = { cost, spots };
+  }
+  return best.spots;
+}
+
+const MOTION = matchMedia("(prefers-reduced-motion: reduce)");
+const reduced = () => MOTION.matches;
+function bezier(x1, y1, x2, y2) {
+  const at = (t, p1, p2) => 3 * p1 * t * (1 - t) ** 2 + 3 * p2 * t * t * (1 - t) + t ** 3;
+  return p => {
+    if (p <= 0 || p >= 1) return p <= 0 ? 0 : 1;
+    let lo = 0, hi = 1, t = p;
+    for (let i = 0; i < 24; i++) { t = (lo + hi) / 2; if (at(t, x1, x2) < p) lo = t; else hi = t; }
+    return at(t, y1, y2);
+  };
+}
+const EMPHASIZED_DECELERATE = bezier(0.05, 0.7, 0.1, 1);
+const STAGGER = 40;
+function rise(duration, stagger) {
+  return reduced() ? {} : { animation: true, animationDuration: duration, animationEasing: EMPHASIZED_DECELERATE, animationDelay: stagger ? i => i * stagger : 0, animationDurationUpdate: 0 };
+}
+function reach(p) {
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (EMPHASIZED_DECELERATE(m) < p) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+function settle(duration) { return Math.max(duration, Math.round(duration * reach(0.98)) + 300); }
+function sweep(duration, count) {
+  return reduced() ? {} : { ...rise(duration, 0), animationDelay: i => i == null || count < 2 ? 0 : Math.round(duration * reach(Math.min(i / (count - 1), 0.98))) };
+}
+function still(chart, ms) {
+  if (reduced()) return;
+  clearTimeout(chart.__still);
+  chart.__still = setTimeout(() => chart.isDisposed() || chart.setOption({ animation: false }), ms + 50);
+}
+function bloom(chart, span) {
+  if (reduced()) return;
+  const cells = [];
+  chart.getViewOfSeriesModel(chart.getModel().getSeriesByIndex(0)).group.eachChild(el => { if (el.shape && el.shape.width != null) cells.push(el); });
+  if (!cells.length) return;
+  const xs = cells.map(el => el.shape.x), ys = cells.map(el => el.shape.y);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys), dx = Math.max(...xs) - x0 || 1, dy = Math.max(...ys) - y0 || 1;
+  cells.forEach(el => {
+    const delay = Math.round(span * ((el.shape.x - x0) / dx + (el.shape.y - y0) / dy) / 2);
+    const cfg = duration => ({ duration, delay, easing: EMPHASIZED_DECELERATE });
+    el.originX = el.shape.x + el.shape.width / 2;
+    el.originY = el.shape.y + el.shape.height / 2;
+    if (el.style.opacity == null) el.style.opacity = 1;
+    el.animateFrom({ scaleX: 0.6, scaleY: 0.6, style: { opacity: 0 } }, cfg(400));
+    el.animateFrom({ style: { fill: SEQ[0] } }, { ...cfg(800), force: true });
+    const text = el.getTextContent();
+    if (text) {
+      if (text.style.opacity == null) text.style.opacity = 1;
+      text.animateFrom({ style: { opacity: 0 } }, cfg(400));
+      const final = text.style.text, m = /^([\d,]+(?:\.(\d+))?)(%?)$/.exec(final || "");
+      const digits = m && m[2] ? m[2].length : 0;
+      const count = p => (+m[1].replace(/,/g, "") * p).toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits }) + m[3];
+      if (m) text.setStyle("text", count(0));
+      text.animateFrom({ style: { fill: INK } }, {
+        ...cfg(800), force: true,
+        during: m ? p => text.setStyle("text", p >= 1 ? final : count(p)) : undefined,
+        done: () => text.setStyle("text", final),
+        aborted: () => text.setStyle("text", final)
+      });
+    }
+  });
+}
+
+function eased(option) {
+  if (option.animationEasing && Array.isArray(option.series)) {
+    option.series.forEach(s => {
+      if (s.animationEasing == null) s.animationEasing = option.animationEasing;
+      if (s.animationDuration == null) s.animationDuration = option.animationDuration;
+      if (s.markLine && s.markLine.animationEasing == null) s.markLine.animationEasing = option.animationEasing;
+    });
+  }
+  return option;
 }
 
 function plot(tab, node, option) {
   const chart = echarts.init(node, null, { renderer: "svg" });
-  chart.setOption(merge(BASE, option));
-  chart.on("legendselectchanged", e => { if (!Object.values(e.selected).some(Boolean)) chart.dispatchAction({ type: "legendSelect", name: e.name }); });
+  chart.setOption(merge(BASE, eased(option)));
+  chart.on("legendselectchanged", e => { if (Object.keys(e.selected).length > 1 && !Object.values(e.selected).some(Boolean)) chart.dispatchAction({ type: "legendSelect", name: e.name }); });
   tab.charts.push(chart);
   return chart;
 }
 
 function scale(header, title, lo, hi, colors) {
   const s = el("div", "scale");
-  s.innerHTML = `<span>${esc(title)}</span><em>${esc(lo)}</em><i style="background:linear-gradient(90deg,${colors.join(",")})"></i><em>${esc(hi)}</em>`;
+  s.innerHTML = `<span>${esc(title)}</span><em>${esc(lo)}</em><i style="background:linear-gradient(90deg,${colors.join(",")})"><b aria-hidden="true"><output></output></b></i><em>${esc(hi)}</em>`;
   header.append(s);
+  const cursor = s.querySelector("b"), out = s.querySelector("output");
+  return {
+    show(t, text) { cursor.style.left = Math.min(Math.max(t, 0), 1) * 100 + "%"; out.textContent = text; cursor.classList.add("on"); },
+    hide() { cursor.classList.remove("on"); }
+  };
+}
+
+// move a color-bar cursor to the value under the mouse in series 0
+function track(chart, gauge, lo, hi, value, text) {
+  chart.on("mouseover", { seriesIndex: 0 }, p => { const v = value(p); if (v == null) gauge.hide(); else gauge.show(hi > lo ? (v - lo) / (hi - lo) : 0.5, text(v)); });
+  chart.on("mouseout", { seriesIndex: 0 }, () => gauge.hide());
+  chart.on("globalout", () => gauge.hide());
 }
 
 function heatLabel(v, lo, hi, text) {
@@ -370,10 +533,22 @@ function heatLabel(v, lo, hi, text) {
 }
 
 function drawSupply(tab, d) {
-  const [a, b] = cards(tab, ["各主要标签的年度新游戏数", "2025 年较 2023 年新游戏数增长"], "two");
+  const [a, b] = cards(tab, ["各标签年度新作数", "2025 年较 2023 年新作增幅"], "two");
   const layers = d.main.layers;
   const colorOf = new Map(layers.map((l, i) => [l.tag ? l.tag.tagid : null, l.tag ? SERIES[i] : OTHER]));
-  plot(tab, a.body, {
+  const area = layers.map((l, i) => ({
+    name: l.label,
+    type: "line",
+    stack: "all",
+    data: l.counts,
+    symbol: "none",
+    color: l.tag ? SERIES[i] : OTHER,
+    lineStyle: { width: 1 },
+    areaStyle: { opacity: 1 },
+    emphasis: { disabled: true }
+  }));
+  const main = plot(tab, a.body, {
+    ...rise(500, 0),
     legend: legend({ data: layers.map(l => l.label) }),
     grid: grid({ top: 48 }),
     tooltip: {
@@ -382,47 +557,59 @@ function drawSupply(tab, d) {
     },
     xAxis: catAxis({ data: d.main.years.map(String), boundaryGap: false }),
     yAxis: valAxis({ axisLabel: { formatter: v => wan(v) } }),
-    series: layers.map((l, i) => ({
-      name: l.label,
-      type: "line",
-      stack: "all",
-      data: l.counts,
-      symbol: "none",
-      color: l.tag ? SERIES[i] : OTHER,
-      lineStyle: { width: 1 },
-      areaStyle: { opacity: 1 },
-      emphasis: { disabled: true }
-    }))
+    series: area
   });
+  still(main, 500);
   const bars = d.side.bars;
-  plot(tab, b.body, {
-    grid: grid({ top: 8, right: 72 }),
-    tooltip: {
-      formatter: p => {
-        const x = bars[p.dataIndex];
-        return box(head(x.tag.name) + row(null, "2023 年", int(x.games_2023)) + row(null, "2025 年", int(x.games_2025)) + row(colorOf.get(x.tag.tagid), "增长", signed(x.growth)));
-      }
-    },
-    xAxis: valAxis({ axisLabel: { formatter: v => pct(v, 0) } }),
-    yAxis: catAxis({ inverse: true, data: bars.map(x => x.tag.name) }),
+  let shown = bars;
+  const sideData = list => ({
+    yAxis: { data: list.map(x => x.tag.name) },
     series: [{
-      type: "bar",
-      barMaxWidth: 24,
-      data: bars.map(x => x.growth == null ? null : {
+      data: list.map(x => x.growth == null ? null : {
         value: x.growth,
         itemStyle: { color: colorOf.get(x.tag.tagid), borderRadius: x.growth < 0 ? [4, 0, 0, 4] : [0, 4, 4, 0] },
         label: { position: x.growth < 0 ? "left" : "right" }
-      }),
-      label: { show: true, distance: 8, color: INK, fontSize: 12, fontWeight: 500, fontFamily: FONT, formatter: p => signed(p.value) }
+      })
     }]
   });
+  const first = sideData(bars);
+  const side = plot(tab, b.body, {
+    ...rise(400, STAGGER),
+    grid: grid({ top: 8, right: 72 }),
+    tooltip: {
+      formatter: p => {
+        const x = shown[p.dataIndex];
+        return box(head(x.tag.name) + row(null, "2023 年", int(x.games_2023)) + row(null, "2025 年", int(x.games_2025)));
+      }
+    },
+    xAxis: valAxis({ axisLabel: { formatter: v => pct(v, 0) } }),
+    yAxis: catAxis({ inverse: true, data: first.yAxis.data }),
+    series: [{
+      type: "bar",
+      barCategoryGap: "50%",
+      barMaxWidth: 56,
+      data: first.series[0].data,
+      label: { show: true, distance: 8, color: INK, fontSize: 14, fontFamily: FONT, valueAnimation: !reduced(), formatter: p => signed(p.value) }
+    }]
+  });
+  still(side, 400 + STAGGER * bars.length);
+  const tagOf = new Map(layers.filter(l => l.tag).map(l => [l.label, l.tag.tagid]));
+  const sync = () => {
+    const on = main.getModel().getComponent("legend");
+    const off = new Set([...tagOf].filter(([name]) => !on.isSelected(name)).map(([, id]) => id));
+    shown = bars.filter(x => !off.has(x.tag.tagid));
+    side.setOption(sideData(shown));
+  };
+  main.on("legendselectchanged", sync);
+  main.on("legendselected", sync);
 }
 
 function drawConcentration(tab, d) {
   const [a, b] = cards(tab, ["评测数累计占比", "评测总数前 15 的发行商"], "two");
   const m = d.main;
-  plot(tab, a.body, {
-    grid: grid({ top: 24, right: 24, bottom: 28 }),
+  const curve = plot(tab, a.body, {
+    ...rise(600, 0),
+    grid: grid({ left: 28, top: 24, right: 24, bottom: 28 }),
     tooltip: {
       trigger: "axis",
       formatter: ps => { const [top, share] = ps[0].value; return box(head("前 " + pct(top) + " 的游戏") + row(BLUE, "评测占比", pct(share))); }
@@ -434,7 +621,7 @@ function drawConcentration(tab, d) {
       splitLine: { show: false },
       axisLabel: { formatter: v => pct(v, 0) }
     }),
-    yAxis: valAxis({ min: 0, max: 1, interval: 0.2, axisLabel: { formatter: v => pct(v, 0) } }),
+    yAxis: valAxis({ min: 0, max: 1, interval: 0.2, axisLabel: { formatter: v => m.marks.some(k => Math.abs(k.share - v) < 0.04) ? "" : pct(v, 0) } }),
     series: [{
       type: "line",
       data: m.points.map(p => [p.top, p.share]),
@@ -443,7 +630,10 @@ function drawConcentration(tab, d) {
       lineStyle: { width: 2 },
       areaStyle: { color: BLUE, opacity: 0.12 },
       emphasis: { disabled: true },
-      markLine: markRef(m.marks.map(k => [{ coord: [k.top, 0] }, { coord: [k.top, k.share] }])),
+      markLine: markRef(m.marks.flatMap(k => [
+        [{ coord: [k.top, 0], label: { show: false } }, { coord: [k.top, k.share] }],
+        [{ coord: [0, k.share], label: { show: true, position: "start", distance: 6, formatter: pct(k.share), color: ON_PRIMARY, backgroundColor: BLUE, padding: [4, 8], borderRadius: 8, fontSize: 14, fontFamily: FONT } }, { coord: [k.top, k.share] }]
+      ])),
       markPoint: {
         symbol: "circle",
         symbolSize: 12,
@@ -453,83 +643,103 @@ function drawConcentration(tab, d) {
           position: "right",
           distance: 10,
           fontFamily: FONT,
-          formatter: p => `{a|前 ${pct(p.data.top, 0)}}  {b|${pct(p.data.share)}}`,
-          rich: { a: { color: INK2, fontSize: 12, fontFamily: FONT }, b: { color: INK, fontSize: 16, fontWeight: 500, fontFamily: FONT } }
+          color: INK2,
+          fontSize: 14,
+          formatter: p => "前 " + pct(p.data.top, 0)
         },
         data: m.marks.map(k => ({ coord: [k.top, k.share], top: k.top, share: k.share }))
       }
     }]
   });
+  still(curve, 600);
   const pubs = d.side.publishers;
-  plot(tab, b.body, {
+  const ranks = plot(tab, b.body, {
+    ...rise(400, 30),
     grid: grid({ top: 8, right: 72 }),
-    tooltip: { formatter: p => { const x = pubs[p.dataIndex]; return box(head(x.name) + row(BLUE, "评测数", int(x.reviews)) + row(null, "游戏数", int(x.games))); } },
+    tooltip: { formatter: p => { const x = pubs[p.dataIndex]; return box(head(x.name) + row(null, "游戏数", int(x.games))); } },
     xAxis: valAxis({ axisLabel: { formatter: v => wan(v, 0) } }),
-    yAxis: catAxis({ inverse: true, data: pubs.map(x => x.name), axisLabel: { width: 200, overflow: "truncate" } }),
+    yAxis: catAxis({ inverse: true, data: pubs.map(x => x.name), axisLabel: { width: 232, overflow: "truncate" } }),
     series: [{
       type: "bar",
       barMaxWidth: 20,
       data: pubs.map(x => x.reviews),
       itemStyle: { color: BLUE, borderRadius: [0, 4, 4, 0] },
-      label: { show: true, position: "right", distance: 8, color: INK, fontSize: 12, fontWeight: 500, fontFamily: FONT, formatter: p => wan(p.value) }
+      label: { show: true, position: "right", distance: 8, color: INK, fontSize: 14, fontFamily: FONT, valueAnimation: !reduced(), formatter: p => wan(p.value) }
     }]
   });
+  still(ranks, 400 + 30 * pubs.length);
 }
 
+const HIDDEN_TAGS = new Set([12095]), SPLIT_NAME = "中位数线";
 function drawOpportunity(tab, d) {
-  const [a] = cards(tab, ["主要标签的供给与需求"], "one");
-  const tags = d.main.tags, split = d.main.split;
+  const [a] = cards(tab, ["主要赛道的供给和需求"], "one");
+  const tags = d.main.tags.filter(t => !HIDDEN_TAGS.has(t.tag.tagid)), split = d.main.split;
   const rates = tags.map(t => t.median_positive_rate).filter(v => v != null);
   const lo = Math.min(...rates), hi = Math.max(...rates);
   const ramp = SEQ.slice(2);
-  scale(a.header, "好评率中位数", pct(lo, 0), pct(hi, 0), ramp);
+  const gauge = scale(a.header, "好评率中位数", pct(lo, 0), pct(hi, 0), ramp);
   const games = tags.map(t => t.games), reviews = tags.map(t => t.median_reviews + 1);
+  const order = games.map((g, i) => [g, i]).sort((x, y) => x[0] - y[0]).reduce((o, [, i], k) => (o[i] = k, o), []);
   const chart = plot(tab, a.body, {
     grid: grid({ top: 36, right: 48, bottom: 30, left: 8 }),
     visualMap: { show: false, type: "continuous", dimension: 2, min: lo, max: hi, inRange: { color: ramp }, seriesIndex: 0 },
     tooltip: {
       formatter: p => {
         const t = p.data.raw;
-        return box(head(t.tag.name) + row(null, "游戏数", int(t.games)) + row(null, "单款评测数中位数", num(t.median_reviews)) + row(p.color, "好评率中位数", pct(t.median_positive_rate)));
+        return box(head(t.tag.name) + row(null, "游戏数", int(t.games)) + row(null, "单款评测数中位数", num(t.median_reviews)));
       }
     },
     xAxis: logAxis({
       name: "游戏数", nameLocation: "middle", nameGap: 36,
-      min: Math.round(Math.min(...games) * 0.8), max: Math.round(Math.max(...games) * 1.3),
+      min: Math.round(Math.min(...games) * 0.7), max: Math.round(Math.max(...games) * 1.15),
       axisLine: { show: true, lineStyle: { color: INK3 } },
       axisLabel: { showMinLabel: false, showMaxLabel: false },
       splitLine: { show: false }
     }),
     yAxis: logAxis({
       name: "单款评测数中位数", nameLocation: "end", nameGap: 16, nameTextStyle: { align: "left" },
-      min: Math.min(...reviews) * 0.8, max: Math.max(...reviews) * 1.25,
+      min: Math.min(...reviews) * 0.75, max: Math.max(...reviews) * 1.15,
       axisLabel: { showMinLabel: false, showMaxLabel: false }
     }),
     series: [{
       type: "scatter",
-      symbolSize: 16,
+      symbolSize: 12,
       itemStyle: { borderColor: SURFACE, borderWidth: 2, opacity: 1 },
-      emphasis: { scale: false, label: { fontWeight: 500 } },
-      label: { show: false, color: INK, fontSize: 12, fontFamily: FONT, formatter: p => p.data.raw.tag.name },
-      labelLine: { show: true, lineStyle: { color: HAIR, width: 1 } },
-      data: tags.map(t => ({ value: [t.games, t.median_reviews + 1, t.median_positive_rate], raw: t })),
-      markLine: split ? markRef([
+      emphasis: { scale: false },
+      label: { show: false, color: INK, fontSize: 14, fontFamily: FONT, textBorderColor: SURFACE, textBorderWidth: 3, formatter: p => p.data.raw.tag.name },
+      data: tags.map(t => ({ value: [t.games, t.median_reviews + 1, t.median_positive_rate], raw: t }))
+    }].concat(split ? [{
+      name: SPLIT_NAME,
+      type: "line",
+      data: [],
+      color: INK3,
+      markLine: markRef([
         { xAxis: split.games, label: { position: "end", formatter: int(split.games) } },
         { yAxis: split.median_reviews + 1, label: { position: "end", formatter: num(split.median_reviews) } }
-      ]) : undefined
-    }]
+      ])
+    }] : []),
+    legend: split ? legend({ left: "auto", right: 0, data: [{ name: SPLIT_NAME, icon: "path://M0 0h5v2H0zM8 0h5v2H8zM16 0h5v2h-5z" }], itemWidth: 24, itemHeight: 3 }) : undefined
   });
   const relayout = () => {
-    const guides = split ? [[split.games, null], [null, split.median_reviews + 1]] : [];
-    const spots = placeLabels(chart, tags.map(t => [t.games, t.median_reviews + 1]), tags.map(t => t.tag.name), 16, guides);
+    const lg = chart.getModel().getComponent("legend");
+    const guides = split && lg && lg.isSelected(SPLIT_NAME) ? [[split.games, null], [null, split.median_reviews + 1]] : [];
+    const spots = placeLabels(chart, tags.map(t => [t.games, t.median_reviews + 1]), tags.map(t => t.tag.name), 12, guides, 14);
     chart.setOption({
       series: [{
         data: tags.map((t, i) => ({ value: [t.games, t.median_reviews + 1, t.median_positive_rate], raw: t, label: { show: !!spots[i] } })),
-        labelLayout: p => { const s = spots[p.dataIndex]; return s ? { x: s.x, y: s.y, align: "left", verticalAlign: "middle", labelLinePoints: s.line || undefined } : {}; }
+        labelLayout: p => { const s = spots[p.dataIndex]; return s ? { x: s.x, y: s.y, align: "left", verticalAlign: "middle" } : {}; }
       }]
     });
   };
   relayout();
+  track(chart, gauge, lo, hi, p => p.data.raw.median_positive_rate, pct);
+  if (!reduced()) {
+    const settled = chart.getOption();
+    chart.clear();
+    chart.setOption(eased(Object.assign(settled, rise(400, 0), { animationDelay: i => (order[i] || 0) * 16 })));
+    still(chart, 400 + 16 * tags.length);
+  }
+  chart.on("legendselectchanged", relayout);
   tab.relayout.push(relayout);
 }
 
@@ -537,33 +747,79 @@ function drawFeatures(tab, d) {
   const [a, b] = cards(tab, ["有无该功能的评测数中位数之比", "功能采用率"], "two");
   const f = d.main.features, s = d.side.features;
   const labels = f.map(x => x.label);
-  const logs = f.filter(x => x.ratio != null && x.ratio > 0).map(x => Math.log10(x.ratio));
-  const lo = Math.min(-1, Math.floor(Math.min(...logs))), hi = Math.max(1, Math.ceil(Math.max(...logs)));
-  plot(tab, a.body, {
-    grid: grid({ top: 8, right: 64 }),
+  const has = x => x.median_with > 0 && x.median_without > 0;
+  const RING = { color: SURFACE, borderColor: BLUE, borderWidth: 2.5 };
+  const ring = `<i class="ring" style="color:${BLUE}"></i>`;
+  // one line per feature, from the median without it (hollow dot) to the median with it (filled dot); the ratio sits above the line
+  const ratio = plot(tab, a.body, {
+    ...rise(400, STAGGER),
+    legend: legend({ data: [{ name: "有该功能" }, { name: "无该功能", itemStyle: RING }], selectedMode: false }),
+    grid: grid({ top: 48, right: 64, bottom: 28 }),
     tooltip: {
-      formatter: p => {
-        const x = f[p.dataIndex];
-        return box(head(x.label) + row(null, "有该功能 · 中位数", num(x.median_with)) + row(null, "有该功能 · 游戏数", int(x.n_with)) + row(null, "无该功能 · 中位数", num(x.median_without)) + row(null, "无该功能 · 游戏数", int(x.n_without)) + row(p.color, "之比", x.ratio == null ? "—" : dec(x.ratio, 1) + "×"));
+      trigger: "axis",
+      axisPointer: { type: "none" },
+      formatter: ps => {
+        const x = f[ps[0].dataIndex];
+        return box(head(x.label) + row(BLUE, "有该功能的游戏", int(x.n_with))
+          + `<div class="tt-r">${ring}<span>无该功能的游戏</span><b>${int(x.n_without)}</b></div>`);
       }
     },
-    xAxis: valAxis({ min: lo, max: hi, interval: 1, axisLabel: { formatter: v => dec(Math.pow(10, v), 1) + "×" } }),
+    xAxis: logAxis({
+      min: v => Math.pow(10, Math.floor(Math.log10(v.min))),
+      max: v => Math.pow(10, Math.ceil(Math.log10(v.max))),
+      name: "单款评测数中位数", nameLocation: "middle", nameGap: 36
+    }),
     yAxis: catAxis({ inverse: true, data: labels, axisLine: { show: false } }),
     series: [{
-      type: "bar",
-      barMaxWidth: 22,
-      data: f.map(x => x.ratio == null || x.ratio <= 0 ? null : {
-        value: Math.log10(x.ratio),
-        itemStyle: { color: x.ratio >= 1 ? BLUE : ORANGE, borderRadius: x.ratio >= 1 ? [0, 4, 4, 0] : [4, 0, 0, 4] },
-        label: { position: x.ratio >= 1 ? "right" : "left" }
-      }),
-      label: { show: true, distance: 8, color: INK, fontSize: 12, fontWeight: 500, fontFamily: FONT, formatter: p => dec(f[p.dataIndex].ratio, 1) + "×" },
-      markLine: { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: HAIR, width: 1, type: "solid" }, data: [{ xAxis: 0 }] }
+      type: "custom",
+      z: 1,
+      encode: { x: [0, 1], y: 2 },
+      data: f.map((x, i) => has(x) ? [x.median_without, x.median_with, i] : [NaN, NaN, i]),
+      renderItem: (params, api) => {
+        const x = f[params.dataIndex];
+        if (!has(x)) return;
+        const from = api.coord([x.median_without, params.dataIndex]), to = api.coord([x.median_with, params.dataIndex]);
+        const h = 4, left = Math.min(from[0], to[0]), w = Math.abs(to[0] - from[0]), up = to[0] >= from[0];
+        return {
+          type: "group",
+          children: [{
+            type: "rect",
+            shape: { x: left, y: from[1] - h / 2, width: w, height: h, r: h / 2 },
+            style: { fill: SEQ[2] },
+            enterFrom: { shape: up ? { width: 0 } : { x: left + w, width: 0 } }
+          }, {
+            type: "text",
+            x: left + w / 2, y: from[1] - 8,
+            style: { text: dec(x.ratio, 1) + "×", fill: INK, font: `400 14px ${FONT}`, align: "center", verticalAlign: "bottom" },
+            enterFrom: { style: { opacity: 0 } },
+            enterAnimation: { delay: params.dataIndex * STAGGER + 240 }
+          }]
+        };
+      }
+    }, {
+      name: "无该功能",
+      type: "scatter",
+      z: 2,
+      symbolSize: 12,
+      itemStyle: { ...RING, opacity: 1 },
+      emphasis: { disabled: true },
+      data: f.map((x, i) => has(x) ? [x.median_without, i] : null)
+    }, {
+      name: "有该功能",
+      type: "scatter",
+      z: 3,
+      symbolSize: 14,
+      animationDelay: i => i * STAGGER + 240,
+      itemStyle: { color: BLUE, borderColor: SURFACE, borderWidth: 2, opacity: 1 },
+      emphasis: { disabled: true },
+      data: f.map((x, i) => has(x) ? [x.median_with, i] : null)
     }]
   });
-  plot(tab, b.body, {
-    grid: grid({ top: 8, right: 64 }),
-    tooltip: { formatter: p => { const x = s[p.dataIndex]; return box(head(x.label) + row(BLUE, "采用率", pct(x.adoption)) + row(null, "有该功能", int(x.n_with)) + row(null, "取值已知", int(x.n_known))); } },
+  still(ratio, 640 + STAGGER * f.length);
+  const adoption = plot(tab, b.body, {
+    ...rise(400, STAGGER),
+    grid: grid({ top: 48, right: 64, bottom: 28 }),
+    tooltip: { formatter: p => { const x = s[p.dataIndex]; return box(head(x.label) + row(null, "有该功能的游戏", int(x.n_with))); } },
     xAxis: valAxis({ min: 0, axisLabel: { formatter: v => pct(v, 0) } }),
     yAxis: catAxis({ inverse: true, data: s.map(x => x.label) }),
     series: [{
@@ -571,9 +827,18 @@ function drawFeatures(tab, d) {
       barMaxWidth: 22,
       data: s.map(x => x.adoption),
       itemStyle: { color: BLUE, borderRadius: [0, 4, 4, 0] },
-      label: { show: true, position: "right", distance: 8, color: INK, fontSize: 12, fontWeight: 500, fontFamily: FONT, formatter: p => pct(p.value) }
+      label: { show: true, position: "right", distance: 8, color: INK, fontSize: 14, fontFamily: FONT, valueAnimation: !reduced(), formatter: p => pct(p.value) }
     }]
   });
+  still(adoption, 400 + STAGGER * s.length);
+  // denominators differ only where a few games lack the field: list those, fold the rest into one row
+  const counts = new Map();
+  s.forEach(x => counts.set(x.n_known, (counts.get(x.n_known) || 0) + 1));
+  const usual = [...counts].sort((m, n) => n[1] - m[1])[0][0];
+  const odd = s.filter(x => x.n_known !== usual);
+  info(b.header, head("有记录的付费游戏")
+    + odd.map(x => row(null, x.label, int(x.n_known))).join("")
+    + row(null, odd.length ? `其余 ${s.length - odd.length} 项` : `全部 ${s.length} 项`, int(usual)));
 }
 
 function boxData(b, add = 0) {
@@ -581,7 +846,7 @@ function boxData(b, add = 0) {
 }
 
 function boxTip(title, n, b, fmt, color) {
-  const rows = [row(null, "游戏数", int(n))];
+  const rows = n == null ? [] : [row(null, "游戏数", int(n))];
   if (b) rows.push(row(null, "95% 分位", fmt(b.high)), row(null, "75% 分位", fmt(b.q3)), row(color, "中位数", fmt(b.median)), row(null, "25% 分位", fmt(b.q1)), row(null, "5% 分位", fmt(b.low)));
   return box(head(title) + rows.join(""));
 }
@@ -591,35 +856,40 @@ const BOX_STYLE = { color: SEQ[1], borderColor: BLUE, borderWidth: 1.5 };
 function drawPricing(tab, d) {
   const [a] = cards(tab, ["各价格档的评测数分布"], "one");
   const tiers = d.main.tiers;
-  plot(tab, a.body, {
+  const boxes = plot(tab, a.body, {
+    ...rise(400, STAGGER),
     grid: grid({ top: 36, right: 24 }),
-    tooltip: { formatter: p => { const t = tiers[p.dataIndex]; return boxTip(t.label, t.n, t.box, num, BLUE); } },
+    tooltip: { formatter: p => { const t = tiers[p.dataIndex]; return boxTip(t.label, null, t.box, num, BLUE); } },
     xAxis: catAxis({
       data: tiers.map(t => t.label),
       axisLabel: {
         lineHeight: 22,
         formatter: (v, i) => `{l|${v}}\n{n|${int(tiers[i].n)} 款}`,
-        rich: { l: { color: INK, fontSize: 14, fontWeight: 500, fontFamily: FONT }, n: { color: INK3, fontSize: 12, fontFamily: FONT } }
+        rich: { l: { color: INK, fontSize: 14, fontFamily: FONT }, n: { color: INK3, fontSize: 12, fontFamily: FONT } }
       }
     }),
     yAxis: logAxis({ min: 1, name: "评测数", nameLocation: "end", nameGap: 16, nameTextStyle: { align: "left" } }),
     series: [{ type: "boxplot", boxWidth: [24, 64], itemStyle: BOX_STYLE, emphasis: { disabled: true }, data: tiers.map(t => boxData(t.box, 1)) }]
   });
+  still(boxes, 400 + STAGGER * tiers.length);
 }
 
 function drawDiscounts(tab, d) {
   const [a, b] = cards(tab, ["正在打折的付费游戏的折扣分布", "付费游戏中正在打折的比例"], "two");
   const bins = d.main.bins, side = d.side.bins;
-  plot(tab, a.body, {
+  const boxes = plot(tab, a.body, {
+    ...rise(400, STAGGER),
     grid: grid({ top: 36, right: 24, bottom: 28 }),
     tooltip: { formatter: p => { const t = bins[p.dataIndex]; return boxTip("发售 " + t.label, t.n, t.box, v => pct(v), BLUE); } },
     xAxis: catAxis({ data: bins.map(t => t.label), name: "发售年数", nameLocation: "middle", nameGap: 36 }),
     yAxis: valAxis({ min: 0, max: 1, interval: 0.2, name: "折扣", nameLocation: "end", nameGap: 16, nameTextStyle: { align: "left" }, axisLabel: { formatter: v => pct(v, 0) } }),
     series: [{ type: "boxplot", boxWidth: [24, 56], itemStyle: BOX_STYLE, emphasis: { disabled: true }, data: bins.map(t => boxData(t.box)) }]
   });
-  plot(tab, b.body, {
-    grid: grid({ top: 36, right: 8, bottom: 28 }),
-    tooltip: { formatter: p => { const t = side[p.dataIndex]; return box(head("发售 " + t.label) + row(BLUE, "打折比例", pct(t.share)) + row(null, "正在打折", int(t.on_sale)) + row(null, "付费游戏", int(t.paid))); } },
+  still(boxes, 400 + STAGGER * bins.length);
+  const shares = plot(tab, b.body, {
+    ...rise(400, STAGGER),
+    grid: grid({ top: 36, right: 32, bottom: 28 }),
+    tooltip: { formatter: p => { const t = side[p.dataIndex]; return box(head("发售 " + t.label) + row(null, "正在打折", int(t.on_sale)) + row(null, "付费游戏", int(t.paid))); } },
     xAxis: catAxis({ data: side.map(t => t.label), name: "发售年数", nameLocation: "middle", nameGap: 36 }),
     yAxis: valAxis({ min: 0, max: 1, interval: 0.2, axisLabel: { formatter: v => pct(v, 0) } }),
     series: [{
@@ -627,9 +897,10 @@ function drawDiscounts(tab, d) {
       barMaxWidth: 24,
       data: side.map(t => t.share),
       itemStyle: { color: BLUE, borderRadius: [4, 4, 0, 0] },
-      label: { show: true, position: "top", distance: 8, color: INK, fontSize: 12, fontWeight: 500, fontFamily: FONT, formatter: p => pct(p.value) }
+      label: { show: true, position: "top", distance: 8, color: INK, fontSize: 14, fontFamily: FONT, valueAnimation: !reduced(), formatter: p => pct(p.value) }
     }]
   });
+  still(shares, 400 + STAGGER * side.length);
 }
 
 function drawTiming(tab, d) {
@@ -637,13 +908,13 @@ function drawTiming(tab, d) {
   const cells = d.main.cells, days = d.side.weekdays;
   const vals = cells.map(c => c.games);
   const lo = Math.min(...vals), hi = Math.max(...vals);
-  scale(a.header, "发售数", int(lo), int(hi), SEQ);
+  const gauge = scale(a.header, "发售数", int(lo), int(hi), SEQ);
   const months = Array.from({ length: 12 }, (_, i) => `${i + 1} 月`);
   const dayName = new Map(days.map(x => [x.weekday, x.label]));
-  plot(tab, a.body, {
+  const heat = plot(tab, a.body, {
     grid: grid({ top: 4, right: 0 }),
     visualMap: { show: false, min: lo, max: hi, inRange: { color: SEQ }, dimension: 2 },
-    tooltip: { formatter: p => box(head(`${months[p.value[0]]} · ${dayName.get(p.value[1] + 1)}`) + row(p.color, "发售数", int(p.value[2]))) },
+    tooltip: { show: false },
     xAxis: catAxis({ data: months, position: "top", axisLine: { show: false } }),
     yAxis: catAxis({ data: Array.from({ length: 7 }, (_, i) => dayName.get(i + 1)), inverse: true, axisLine: { show: false } }),
     series: [{
@@ -653,9 +924,12 @@ function drawTiming(tab, d) {
       data: cells.map(c => ({ value: [c.month - 1, c.weekday - 1, c.games], label: heatLabel(c.games, lo, hi, int(c.games)) }))
     }]
   });
-  plot(tab, b.body, {
+  bloom(heat, 400);
+  track(heat, gauge, lo, hi, p => p.value[2], int);
+  const week = plot(tab, b.body, {
+    ...rise(400, STAGGER),
     grid: grid({ top: 36, right: 8 }),
-    tooltip: { formatter: p => { const x = days[p.dataIndex]; return box(head(x.label) + row(BLUE, "单款评测数中位数", num(x.median_reviews)) + row(null, "游戏数", int(x.games))); } },
+    tooltip: { formatter: p => { const x = days[p.dataIndex]; return box(head(x.label) + row(null, "游戏数", int(x.games))); } },
     xAxis: catAxis({ data: days.map(x => x.label) }),
     yAxis: valAxis({ min: 0 }),
     series: [{
@@ -663,22 +937,23 @@ function drawTiming(tab, d) {
       barMaxWidth: 24,
       data: days.map(x => x.median_reviews),
       itemStyle: { color: BLUE, borderRadius: [4, 4, 0, 0] },
-      label: { show: true, position: "top", distance: 8, color: INK, fontSize: 12, fontWeight: 500, fontFamily: FONT, formatter: p => num(p.value) }
+      label: { show: true, position: "top", distance: 8, color: INK, fontSize: 14, fontFamily: FONT, valueAnimation: !reduced(), formatter: p => num(p.value) }
     }]
   });
+  still(week, 400 + STAGGER * days.length);
 }
 
 function drawLifecycle(tab, d) {
   const [a, b] = cards(tab, ["发售后月均在线占历史最高的比例", "大版本更新前后的月均在线"], "two");
   const lines = d.main.lines, colors = { free: BLUE, paid: ORANGE };
   const months = lines[0].points.map(p => p.month);
-  const last = lines.map(l => l.points.map(p => p.median).filter(v => v != null).pop());
-  plot(tab, a.body, {
+  const decay = plot(tab, a.body, {
+    ...rise(600, 0),
     legend: legend({ data: lines.map(l => l.label) }),
     grid: grid({ top: 48, right: 64, bottom: 28 }),
     tooltip: {
       trigger: "axis",
-      formatter: ps => box(head(`发售后第 ${ps[0].axisValue} 个月`) + ps.map(p => { const pt = lines[p.seriesIndex].points[p.dataIndex]; return row(p.color, `${p.seriesName} · ${int(pt.n)} 款`, pct(pt.median)); }).join(""))
+      formatter: ps => box(head(`发售后第 ${ps[0].axisValue} 个月`) + ps.map(p => { const pts = lines[p.seriesIndex].points, pt = pts[p.dataIndex]; return p.dataIndex === pts.length - 1 ? row(p.color, p.seriesName, int(pt.n) + " 款") : row(p.color, `${p.seriesName} · ${int(pt.n)} 款`, pct(pt.median)); }).join(""))
     },
     xAxis: catAxis({ data: months.map(String), boundaryGap: false, name: "发售后月数", nameLocation: "middle", nameGap: 36, axisLabel: { interval: i => i % 6 === 0 } }),
     yAxis: valAxis({ min: 0, max: 1, interval: 0.2, axisLabel: { formatter: v => pct(v, 0) } }),
@@ -691,28 +966,37 @@ function drawLifecycle(tab, d) {
       lineStyle: { width: 2 },
       connectNulls: false,
       emphasis: { disabled: true },
-      endLabel: { show: true, distance: 8, offset: [0, apart(last, i)], color: INK, fontSize: 12, fontWeight: 500, fontFamily: FONT, formatter: p => pct(p.value) }
+      endLabel: { show: true, distance: 8, color: INK, fontSize: 14, fontFamily: FONT, valueAnimation: !reduced(), formatter: p => pct(p.value) },
+      labelLayout: ends(a.body, lines.map(l => l.label), lines.map(l => { const k = l.points.map(p => p.median).findLastIndex(v => v != null); return k < 0 ? null : [k, l.points[k].median]; }))
     }))
   });
+  still(decay, 600);
   const pts = d.side.points;
-  plot(tab, b.body, {
+  const update = plot(tab, b.body, {
+    ...sweep(600, pts.length),
     grid: grid({ top: 36, right: 24, bottom: 28 }),
-    tooltip: { trigger: "axis", formatter: ps => { const x = pts[ps[0].dataIndex]; return box(head(`更新月 ${offset(x.offset)}`) + row(BLUE, "月均在线之比", pct(x.median)) + row(null, "更新数", int(x.n))); } },
+    tooltip: { trigger: "axis", formatter: ps => { const x = pts[ps[0].dataIndex]; return box(head(`更新月 ${offset(x.offset)}`) + row(null, "更新数", int(x.n))); } },
     xAxis: catAxis({ data: pts.map(x => offset(x.offset)), boundaryGap: false, name: "相对更新月份", nameLocation: "middle", nameGap: 36 }),
     yAxis: valAxis({ min: v => Math.floor((v.min - 0.01) * 50) / 50, max: v => Math.ceil((v.max + 0.01) * 50) / 50, axisLabel: { formatter: v => pct(v, 0) } }),
     series: [{
       type: "line",
-      data: pts.map(x => x.median),
+      // 比两侧都低的谷底点把数值标在下方，避免压在折线上，也和相邻标签错开。
+      data: pts.map((x, i) => {
+        const prev = pts[i - 1], next = pts[i + 1];
+        const low = prev && next && x.median < prev.median && x.median < next.median;
+        return low ? { value: x.median, label: { position: "bottom" } } : x.median;
+      }),
       color: BLUE,
       lineStyle: { width: 2 },
       symbol: "circle",
       symbolSize: 9,
       itemStyle: { borderColor: SURFACE, borderWidth: 2 },
       emphasis: { disabled: true },
-      label: { show: true, position: "top", distance: 10, color: INK, fontSize: 12, fontWeight: 500, fontFamily: FONT, formatter: p => pct(p.value) },
-      markLine: { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: INK3, width: 1.5, type: [6, 4] }, data: [{ yAxis: 1 }] }
+      label: { show: true, position: "top", distance: 8, color: INK, fontSize: 14, fontFamily: FONT, backgroundColor: SURFACE, padding: [1, 3], borderRadius: 4, formatter: p => pct(p.value) },
+      markLine: { silent: true, animation: false, symbol: "none", label: { show: false }, lineStyle: { color: INK3, width: 1.5, type: [6, 4] }, data: [{ yAxis: 1 }] }
     }]
   });
+  still(update, settle(600));
 }
 
 function drawCurators(tab, d) {
@@ -721,18 +1005,18 @@ function drawCurators(tab, d) {
   const ci = new Map(curators.map((c, i) => [c.curator_id, i])), ti = new Map(tags.map((t, i) => [t.tag.tagid, i]));
   const shares = d.main.cells.map(c => c.share);
   const lo = 0, hi = shares.length ? Math.max(...shares) : 1;
-  scale(a.header, "推荐占比", pct(lo, 0), pct(hi, 0), SEQ);
-  plot(tab, a.body, {
+  const gauge = scale(a.header, "推荐占比", pct(lo, 0), pct(hi, 0), SEQ);
+  const heat = plot(tab, a.body, {
     grid: grid({ top: 4, right: 0 }),
     visualMap: { show: false, min: lo, max: hi, inRange: { color: SEQ }, dimension: 2 },
     tooltip: {
       formatter: p => {
-        const c = curators[p.value[1]], t = tags[p.value[0]];
-        return box(head(c.name) + row(p.color, t.tag.name, pct(p.value[2])) + row(null, "关注数", int(c.followers)) + row(null, "推荐游戏数", int(c.recommended)));
+        const c = curators[p.value[1]];
+        return box(head(c.name) + row(null, "关注数", int(c.followers)) + row(null, "推荐游戏数", int(c.recommended)));
       }
     },
-    xAxis: catAxis({ data: tags.map(t => t.tag.name), position: "top", axisLine: { show: false } }),
-    yAxis: catAxis({ data: curators.map(c => c.name), inverse: true, axisLine: { show: false }, axisLabel: { width: 210, overflow: "truncate" } }),
+    xAxis: catAxis({ data: tags.map(t => t.tag.name), position: "top", axisLine: { show: false }, axisLabel: { interval: 0, overflow: "break", lineHeight: 18 } }),
+    yAxis: catAxis({ data: curators.map(c => c.name), inverse: true, axisLine: { show: false }, axisLabel: { width: 245, overflow: "truncate" } }),
     series: [{
       type: "heatmap",
       itemStyle: { borderColor: SURFACE, borderWidth: 3, borderRadius: 4 },
@@ -740,10 +1024,20 @@ function drawCurators(tab, d) {
       data: d.main.cells.map(c => ({ value: [ti.get(c.tagid), ci.get(c.curator_id), c.share], label: heatLabel(c.share, lo, hi, pct(c.share)) }))
     }]
   });
+  // 10 个列名都显示：按实际列宽折行，放不下一行的名字折成两行；窗口大小变化后重算列宽。
+  const fit = () => {
+    const w = heat.getModel().getComponent("grid").coordinateSystem.getRect().width / Math.max(tags.length, 1);
+    heat.setOption({ xAxis: { axisLabel: { width: Math.max(28, Math.floor(w - 8)) } } });
+  };
+  fit();
+  tab.relayout.push(fit);
+  bloom(heat, 400);
+  track(heat, gauge, lo, hi, p => p.value[2], v => pct(v));
   const bins = d.side.bins;
-  plot(tab, b.body, {
-    grid: grid({ top: 36, right: 8, bottom: 28 }),
-    tooltip: { formatter: p => { const x = bins[p.dataIndex]; return box(head("被推荐 " + x.label) + row(BLUE, "单款评测数中位数", num(x.median_reviews)) + row(null, "游戏数", int(x.games))); } },
+  const reach = plot(tab, b.body, {
+    ...rise(400, STAGGER),
+    grid: grid({ top: 36, right: 32, bottom: 28 }),
+    tooltip: { formatter: p => { const x = bins[p.dataIndex]; return box(head("被推荐 " + x.label) + row(null, "游戏数", int(x.games))); } },
     xAxis: catAxis({ data: bins.map(x => x.label), name: "被推荐次数", nameLocation: "middle", nameGap: 36 }),
     yAxis: logAxis({ min: 1, name: "单款评测数中位数", nameLocation: "end", nameGap: 16, nameTextStyle: { align: "left" } }),
     series: [{
@@ -751,9 +1045,13 @@ function drawCurators(tab, d) {
       barMaxWidth: 24,
       data: bins.map(x => x.median_reviews == null ? null : x.median_reviews + 1),
       itemStyle: { color: BLUE, borderRadius: [4, 4, 0, 0] },
-      label: { show: true, position: "top", distance: 8, color: INK, fontSize: 12, fontWeight: 500, fontFamily: FONT, formatter: p => num(bins[p.dataIndex].median_reviews) }
+      label: {
+        show: true, position: "top", distance: 8, color: INK, fontSize: 14, fontFamily: FONT, valueAnimation: !reduced(),
+        formatter: p => { const m = bins[p.dataIndex].median_reviews, t = p.value / (m + 1); return num(t >= 1 ? m : Math.round(Math.pow(m + 1, t) - 1)); }
+      }
     }]
   });
+  still(reach, 400 + STAGGER * bins.length);
 }
 
 function drawRecommender(tab, d) {
@@ -772,10 +1070,11 @@ function drawRecommender(tab, d) {
   const g = make("相似游戏", "graph"), l = make("推荐列表", "list"), r = make("召回率", "recall");
   const graph = plot(tab, g.body, {});
   const ev = d.evaluation, methodColor = { hybrid: BLUE, content: ORANGE, cf: PURPLE };
-  plot(tab, r.body, {
+  const recall = plot(tab, r.body, {
+    ...sweep(600, ev.ks.length),
     legend: legend({ data: ev.methods.map(m => m.label) }),
     grid: grid({ top: 40, right: 56, left: 4 }),
-    tooltip: { trigger: "axis", formatter: ps => box(head("召回率@" + ev.ks[ps[0].dataIndex]) + ps.map(p => row(p.color, p.seriesName, pct(p.value))).join("")) },
+    tooltip: { trigger: "axis", formatter: ps => { const rest = ps.filter(p => p.dataIndex !== ev.ks.length - 1); return rest.length ? box(head("召回率@" + ev.ks[ps[0].dataIndex]) + rest.map(p => row(p.color, p.seriesName, pct(p.value))).join("")) : ""; } },
     xAxis: catAxis({ data: ev.ks.map(k => "@" + k), boundaryGap: false }),
     yAxis: valAxis({ min: 0, axisLabel: { formatter: v => pct(v, 0) } }),
     series: ev.methods.map((m, i) => ({
@@ -788,18 +1087,23 @@ function drawRecommender(tab, d) {
       symbolSize: 9,
       itemStyle: { borderColor: SURFACE, borderWidth: 2 },
       emphasis: { disabled: true },
-      endLabel: { show: true, distance: 8, offset: [0, apart(ev.methods.map(x => x.recall[x.recall.length - 1]), i)], color: INK, fontSize: 12, fontWeight: 500, fontFamily: FONT, formatter: p => pct(p.value) }
+      endLabel: { show: true, distance: 8, color: INK, fontSize: 14, fontFamily: FONT, valueAnimation: !reduced(), formatter: p => pct(p.value) },
+      labelLayout: ends(r.body, ev.methods.map(x => x.label), ev.methods.map(x => [x.recall.length - 1, x.recall[x.recall.length - 1]]))
     }))
   });
+  still(recall, settle(600));
   searchBox(g.header, appid => select(appid));
   async function select(appid) {
     let body;
     try { body = await get("recommender/games/" + appid); } catch (e) { return; }
-    if (!body || body.status !== "ok") return;
+    if (!body || body.status !== "ok" || graph.isDisposed()) return;
+    tab.appid = appid;
     drawGraph(graph, body.data);
     drawTable(l.body, body.data);
   }
-  if (d.default_game) select(d.default_game.appid);
+  // 切回本页重绘时保留上次选中的游戏。
+  const start = tab.appid || (d.default_game && d.default_game.appid);
+  if (start) select(start);
 }
 
 function drawGraph(chart, d) {
@@ -811,7 +1115,7 @@ function drawGraph(chart, d) {
   const nodes = [{
     id: String(g.appid), name: g.name, x: 0, y: 0, symbolSize: 60, raw: g, center: true,
     itemStyle: { color: INK, borderColor: SURFACE, borderWidth: 4 },
-    label: { fontSize: 14, fontWeight: 500, width: 240, distance: 10 }
+    label: { fontSize: 14, width: 240, distance: 10 }
   }];
   const turn = recs.map((x, i) => -Math.PI / 2 + i * 2 * Math.PI / Math.max(recs.length, 1));
   const cs = turn.map(Math.cos).concat(0), ss = turn.map(Math.sin).concat(0);
@@ -823,15 +1127,16 @@ function drawGraph(chart, d) {
     nodes.push({ id: String(x.appid), name: x.name, x: c * kx, y: s * ky, symbolSize: 28, category: x.in_morelike ? 0 : 1, raw: x, label: { position } });
   });
   const links = recs.map(x => ({ source: String(g.appid), target: String(x.appid), raw: x, lineStyle: { width: width(x.similarity) } }));
+  if (!reduced()) chart.clear();
   chart.setOption(merge(BASE, {
+    ...rise(400, 50),
     legend: legend({ data: cats.map(c => c.name) }),
     tooltip: {
       formatter: p => {
         const x = p.data.raw;
-        if (p.dataType === "edge") return box(head(x.name) + row(null, "相似度", x.similarity.toFixed(3)));
-        const rows = [row(null, "主要标签", x.primary_tag ? x.primary_tag.name : "—"), row(null, "原价", price(x)), row(null, "好评率", pct(x.positive_rate)), row(null, "评测数", int(x.review_count))];
-        if (!p.data.center) rows.push(row(p.color, "相似度", x.similarity.toFixed(3)));
-        return box(head(x.name) + rows.join(""));
+        if (p.dataType === "edge") return "";
+        if (!p.data.center) return box(head(x.name) + row(null, "评测数", int(x.review_count)));
+        return box(head(x.name) + row(null, "主要标签", x.primary_tag ? x.primary_tag.name : "—") + row(null, "原价", price(x)) + row(null, "好评率", pct(x.positive_rate)) + row(null, "评测数", int(x.review_count)));
       }
     },
     series: [{
@@ -848,20 +1153,35 @@ function drawGraph(chart, d) {
       label: { show: true, position: "bottom", distance: 8, color: INK, fontSize: 12, fontFamily: FONT, width: 160, overflow: "truncate", formatter: p => p.name }
     }]
   }), { notMerge: true });
+  still(chart, 400 + 50 * recs.length);
 }
 
 function drawTable(node, d) {
+  const rows = d.recommendations.map(x => `<tr><td class="num rank">${x.rank}</td><td title="${esc(x.name)}"><span class="dot" style="background:${x.in_morelike ? BLUE : ORANGE}"></span>${esc(x.name)}</td><td class="sub">${esc(x.primary_tag ? x.primary_tag.name : "—")}</td><td class="num">${esc(price(x))}</td><td class="num">${pct(x.positive_rate)}</td><td class="num">${x.similarity.toFixed(3)}</td></tr>`).join("");
   node.innerHTML = `<table><colgroup><col style="width:44px"><col><col style="width:136px"><col style="width:84px"><col style="width:80px"><col style="width:80px"></colgroup>
 <thead><tr><th class="num">#</th><th>名称</th><th>主要标签</th><th class="num">原价</th><th class="num">好评率</th><th class="num">相似度</th></tr></thead>
-<tbody>${d.recommendations.map(x => `<tr><td class="num rank">${x.rank}</td><td title="${esc(x.name)}"><span class="dot" style="background:${x.in_morelike ? BLUE : ORANGE}"></span>${esc(x.name)}</td><td class="sub">${esc(x.primary_tag ? x.primary_tag.name : "—")}</td><td class="num">${esc(price(x))}</td><td class="num">${pct(x.positive_rate)}</td><td class="num">${x.similarity.toFixed(3)}</td></tr>`).join("")}</tbody></table>`;
+<tbody>${rows}</tbody></table>`;
+  node.scrollTop = 0;
+  if (reduced()) return;
+  node.querySelectorAll("tbody tr").forEach((tr, k) => tr.animate(
+    [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }],
+    { duration: 400, delay: 100 + 30 * k, easing: "cubic-bezier(0.05, 0.7, 0.1, 1)", fill: "backwards" }
+  ));
+}
+
+function info(header, html) {
+  const wrap = el("div", "info");
+  const id = "info-" + Math.random().toString(36).slice(2, 8);
+  wrap.innerHTML = `<button type="button" aria-label="说明" aria-describedby="${id}">${icon("M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z")}</button><div class="tt" role="tooltip" id="${id}">${html}</div>`;
+  header.append(wrap);
 }
 
 function searchBox(header, onPick) {
   const wrap = el("div", "search");
-  wrap.innerHTML = `${icon("M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z")}<input type="search" placeholder="搜索游戏" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list"><ul class="results" role="listbox" hidden></ul>`;
+  wrap.innerHTML = `${icon("M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z")}<input type="search" placeholder="搜索游戏名或标签"autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list"><ul class="results" role="listbox" hidden></ul>`;
   header.append(wrap);
   const input = wrap.querySelector("input"), list = wrap.querySelector("ul");
-  let items = [], active = -1, seq = 0, timer = 0;
+  let items = [], total = 0, active = -1, seq = 0, timer = 0, loading = false;
   const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; };
   const mark = i => {
     active = i;
@@ -870,23 +1190,43 @@ function searchBox(header, onPick) {
     if (li) li.scrollIntoView({ block: "nearest" });
   };
   const pick = i => { const x = items[i]; if (!x) return; close(); input.value = ""; input.blur(); onPick(x.appid); };
+  const option = (x, i) => `<li role="option" data-i="${i}" aria-selected="false"><b>${esc(x.name)}</b><span>${esc(x.primary_tag ? x.primary_tag.name : "—")} · ${int(x.review_count)} 条评测</span></li>`;
+  const fetchPage = offset => get(`recommender/search?q=${encodeURIComponent(input.value.trim())}&offset=${offset}`);
   const query = async () => {
     const my = ++seq;
+    loading = false;
     let body;
-    try { body = await get("recommender/search?q=" + encodeURIComponent(input.value.trim())); } catch (e) { return; }
+    try { body = await fetchPage(0); } catch (e) { return; }
     if (my !== seq || !body || body.status !== "ok") return;
     items = body.data.games;
-    list.innerHTML = items.length
-      ? items.map((x, i) => `<li role="option" data-i="${i}" aria-selected="false"><b>${esc(x.name)}</b><span>${esc(x.primary_tag ? x.primary_tag.name : "—")} · ${int(x.review_count)} 条评测</span></li>`).join("")
-      : `<li class="none">没有匹配的游戏</li>`;
+    total = body.data.total;
+    list.innerHTML = items.length ? items.map(option).join("") : `<li class="none">没有匹配的游戏</li>`;
+    list.scrollTop = 0;
     list.hidden = false;
     input.setAttribute("aria-expanded", "true");
     mark(items.length ? 0 : -1);
+    more();
   };
+  // 滚到离底部不足两项时加载下一批 20 款，直到翻完全部匹配的游戏。
+  const more = async () => {
+    if (loading || list.hidden || items.length >= total || list.scrollHeight - list.scrollTop - list.clientHeight > 160) return;
+    const my = seq;
+    loading = true;
+    let body;
+    try { body = await fetchPage(items.length); } catch (e) { body = null; }
+    if (my !== seq) return;
+    loading = false;
+    if (!body || body.status !== "ok" || body.data.offset !== items.length) return;
+    list.insertAdjacentHTML("beforeend", body.data.games.map((x, k) => option(x, items.length + k)).join(""));
+    items = items.concat(body.data.games);
+    total = body.data.total;
+    more();
+  };
+  list.addEventListener("scroll", more);
   input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(query, 160); });
   input.addEventListener("focus", query);
   input.addEventListener("keydown", e => {
-    if (e.key === "ArrowDown" && items.length) { e.preventDefault(); mark(Math.min(active + 1, items.length - 1)); }
+    if (e.key === "ArrowDown" && items.length) { e.preventDefault(); mark(Math.min(active + 1, items.length - 1)); more(); }
     else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); mark(Math.max(active - 1, 0)); }
     else if (e.key === "Enter") { e.preventDefault(); pick(active); }
     else if (e.key === "Escape") { close(); input.blur(); }
@@ -916,6 +1256,9 @@ function stateCard(tab, text) {
 
 function drawTab(tab) {
   tab.drawn = true;
+  tab.charts.forEach(c => c.dispose());
+  tab.charts = [];
+  tab.relayout = [];
   tab.panel.textContent = "";
   const body = state.bodies[tab.key];
   if (body instanceof Error) return stateCard(tab, body.message);
@@ -927,6 +1270,7 @@ function drawTab(tab) {
 
 function show(key) {
   const tab = TABS.find(t => t.key === key) || TABS[0];
+  const switched = state.current !== tab;
   state.current = tab;
   for (const t of TABS) {
     const on = t === tab;
@@ -934,11 +1278,39 @@ function show(key) {
     t.button.tabIndex = on ? 0 : -1;
     t.panel.hidden = !on;
   }
+  // 每次切到某页都重绘，入场动效从头播放；减少动态效果时只在首次绘制，之后沿用。
   if (state.loaded) {
-    if (!tab.drawn) drawTab(tab);
+    if (!tab.drawn || (switched && !reduced())) drawTab(tab);
     else resizeTab(tab);
   }
   if (location.hash.slice(1) !== tab.key) history.replaceState(null, "", "#" + tab.key);
+  placePill(true);
+}
+
+// M3 Expressive 快速空间弹簧（阻尼比 0.6、刚度 800）：按解析解采样成 linear() 缓动，误差小于 0.1% 时视为停稳。
+function spring(stiffness, ratio) {
+  const w0 = Math.sqrt(stiffness), zw = ratio * w0, wd = w0 * Math.sqrt(1 - ratio * ratio);
+  const x = t => 1 - Math.exp(-zw * t) * (Math.cos(wd * t) + zw / wd * Math.sin(wd * t));
+  const end = Math.log(1000) / zw;
+  const points = Array.from({ length: 41 }, (_, i) => i === 40 ? 1 : +x(end * i / 40).toFixed(4));
+  const easing = `linear(${points.join(", ")})`;
+  return CSS.supports("transition-timing-function", easing)
+    ? { duration: Math.round(end * 1000), easing }
+    : { duration: 400, easing: "cubic-bezier(0.05, 0.7, 0.1, 1)" };
+}
+const SPRING = spring(800, 0.6);
+
+// 选中指示器是导航栏里的一块独立胶囊，切换时以弹簧移到新选项：展开式盖住整项，收起式盖住图标区。
+function placePill(animate) {
+  const bar = $("#tabs"), pill = bar.querySelector(".pill"), tab = state.current;
+  if (!tab) return;
+  const target = getComputedStyle(tab.button).flexDirection === "column" ? tab.button.querySelector(".ind") : tab.button;
+  const b = bar.getBoundingClientRect(), r = target.getBoundingClientRect();
+  const move = animate && !reduced() && pill.style.width;
+  pill.style.transition = move ? ["transform", "width", "height"].map(p => `${p} ${SPRING.duration}ms ${SPRING.easing}`).join(", ") : "none";
+  pill.style.width = r.width + "px";
+  pill.style.height = r.height + "px";
+  pill.style.transform = `translate(${r.left - b.left}px, ${r.top - b.top}px)`;
 }
 
 function buildTabs() {
@@ -985,7 +1357,7 @@ function drawKpis(body) {
 }
 
 const resizeTab = tab => { tab.charts.forEach(c => c.resize()); tab.relayout.forEach(f => f()); };
-window.addEventListener("resize", () => { if (state.current && state.current.drawn) resizeTab(state.current); });
+window.addEventListener("resize", () => { placePill(false); if (state.current && state.current.drawn) resizeTab(state.current); });
 window.addEventListener("hashchange", () => show(location.hash.slice(1)));
 
 (async () => {

@@ -28,6 +28,7 @@
             "type": "object",
             "required": [
               "query",
+              "offset",
               "total",
               "games"
             ],
@@ -35,6 +36,9 @@
               "query": {
                 "type": "string",
                 "maxLength": 100
+              },
+              "offset": {
+                "$ref": "common.schema.json#/$defs/count"
               },
               "total": {
                 "$ref": "common.schema.json#/$defs/count"

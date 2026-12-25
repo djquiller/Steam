@@ -26,6 +26,7 @@ MESSAGES = {
     "internal_error": "服务内部错误，请查看后端日志。",
 }
 APPID = re.compile(r"[1-9][0-9]*")
+OFFSET = re.compile(r"[0-9]{1,9}")
 GAMES = "recommender_games"
 SEARCH_LIMIT = 20
 GAME_FIELDS = ("appid", "name", "primary_tag", "is_free", "original_price", "positive_rate", "review_count")
@@ -74,7 +75,7 @@ class Recommender:
     def reply(self, data):
         return json.dumps(dict(self.head, data=data), ensure_ascii=False, separators=(",", ":")).encode()
 
-    def search(self, query):
+    def search(self, query, offset=0):
         """口径见 api.md 5.12。"""
         if not query:
             found = self.games
@@ -82,11 +83,12 @@ class Recommender:
             needle = query.casefold()
             exact = int(query) if query.isdigit() and query.isascii() else None
             found = [g for g in self.games if g["appid"] == exact or needle in g["name"].casefold()
-                     or needle in (g["name_en"] or "").casefold()]
+                     or needle in (g["name_en"] or "").casefold()
+                     or (g["primary_tag"] is not None and needle in g["primary_tag"]["name"].casefold())]
             found.sort(key=lambda g: g["appid"] != exact)  # 稳定排序：appid 等于 q 的排第一，其余保持原顺序
         games = [{"appid": g["appid"], "name": g["name"], "primary_tag": g["primary_tag"],
-                  "review_count": g["review_count"]} for g in found[:SEARCH_LIMIT]]
-        return self.reply({"query": query, "total": len(found), "games": games})
+                  "review_count": g["review_count"]} for g in found[offset:offset + SEARCH_LIMIT]]
+        return self.reply({"query": query, "offset": offset, "total": len(found), "games": games})
 
     def game(self, appid):
         game = self.by_id.get(appid)
@@ -133,13 +135,15 @@ def create_app(data, page=PAGE):
                           methods=["GET"])
 
     @app.get(f"{PREFIX}/recommender/search")
-    def search(q: str | None = None):
+    def search(q: str | None = None, offset: str | None = None):
         query = (q or "").strip()
         if len(query) > 100:
             raise ApiError(400, "bad_request", "参数不合法：q 去掉首尾空白后不能超过 100 个字符。")
+        if offset is not None and not OFFSET.fullmatch(offset):
+            raise ApiError(400, "bad_request", "参数不合法：offset 必须是 1–9 位数字。")
         if recommender is None:
             return reply(NOT_READY)
-        return reply(recommender.search(query))
+        return reply(recommender.search(query, int(offset or 0)))
 
     @app.get(f"{PREFIX}/recommender/games/{{appid}}")
     def game(appid: str):

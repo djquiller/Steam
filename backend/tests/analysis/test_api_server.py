@@ -41,6 +41,9 @@ def test_error_bodies(api):
         body = failure(api, "GET", f"/api/v1/recommender/games/{appid}", 400, "bad_request")
         assert "appid" in body["message"]
     failure(api, "GET", "/api/v1/recommender/search?q=" + "a" * 101, 400, "bad_request")
+    for offset in ("", "-1", "1.5", "abc", "1" * 10):
+        body = failure(api, "GET", f"/api/v1/recommender/search?offset={offset}", 400, "bad_request")
+        assert "offset" in body["message"]
     # 首尾空白不计入长度；未约定的查询参数忽略。
     assert fetch(api, "recommender-search", "/api/v1/recommender/search?q=%20" + "a" * 100 + "%20")
     assert fetch(api, "overview", "/api/v1/overview?unused=1")["status"] == "ok"

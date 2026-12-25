@@ -187,8 +187,8 @@ def _curators(data):
 
 def _search(data):
     games, errors = data["games"], []
-    if len(games) != min(data["total"], 20):
-        errors.append("games 的条数必须是 total 和 20 中较小的一个")
+    if len(games) != max(0, min(data["total"] - data["offset"], 20)):
+        errors.append("games 的条数必须是 total − offset 和 20 中较小的一个，不足 0 时为 0")
     if data["query"] != data["query"].strip():
         errors.append("query 必须去掉首尾空白")
     return errors

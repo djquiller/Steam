@@ -38,7 +38,7 @@
 
 ## 运行环境
 
-Windows 11，Spark 3.5.10 本地模式，JDK 17，`.conda/` 中的 Python 3.11。根目录暂无 `README.md`，等项目结束时统一编写，此前不要新建。
+Windows 11，Spark 3.5.10 本地模式，JDK 17，`.conda/` 中的 Python 3.11。根目录 [README.md](README.md) 写项目简介、目录结构和快速启动，改动目录或运行步骤时同步更新。
 
 以下命令在项目根目录运行：
 
